@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 构建与冻结包：保留 spec 配置，排除全部构建产物
+build/*
+!build/pcba_visual_inspector.spec
+!build/pcba_visual_inspector_v3.spec
+dist/
+*.spec.bak
+
+# 运行期产物与日志
+tmp/
+*.log
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# 大体积图像 / 二进制证据：由 Release 分发，不入库
+*.bmp
+*.npy
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+
+# 报告：只保留 .md 与关键结论 JSON
+reports/**/*.csv
+reports/**/*.xlsx
+reports/**/*.xls
+reports/**/inspection_result*.json
+reports/**/*_inspection_result.json
+reports/**/pad_probe.json
+reports/**/pad_replay_*.json
+reports/**/pad_reference_key_items.json
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
