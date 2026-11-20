@@ -1,0 +1,632 @@
+{
+  "task": "#85 重算 GTO 相关系数并修正报告证据图",
+  "generated_at": "2026-11-10T14:56:45",
+  "renderer": "core.gerber_render.render_geometry",
+  "source": {
+    "gto": "E:\\AI应用\\PCBA\\Project Outputs for OTM_500_Data acquisition\\Project Outputs for OTM_500_Data acquisition\\Data acquisition.GTO",
+    "gto_sha256": "55516f1c656990d9820ba51745a10c677e5ccad0d7342487fc4cf47a0920ffad",
+    "calibration": "projects\\OTM500\\calibration\\calibration.json",
+    "transform_params": [
+      17.053825136612044,
+      -0.7233050847457498,
+      -0.7199453551911006,
+      -17.04788135593219,
+      245.39187968880103,
+      2313.0819602667516
+    ]
+  },
+  "images": {
+    "current_surface": {
+      "path": "tmp\\_aligned_probe.npy",
+      "sha256": "8cd5069da42fa6a2cb69b7dd50b0e84ea9520e9fa39f3a93d662238762bf9f6f",
+      "board_sticker": "UP2606OTM500_0016",
+      "kind": "真实待检板表面光图（已对齐到 3680x2280）"
+    },
+    "reference_surface": {
+      "path": "projects\\OTM500\\reference\\top_backlight.bmp",
+      "sha256": "e402c97ce49f708f1f5fa4520f6a1c9e7d973642cda8eda621164ebae4ad3549",
+      "board_sticker": "UP2606OTM500_0010",
+      "kind": "彩色表面光基准图；文件名含 backlight 但不是背光二值图"
+    }
+  },
+  "render_stats": {
+    "geometry": {
+      "apertures": 13,
+      "segments": 2901,
+      "flashes": 1,
+      "regions": 2574,
+      "contours": 2574,
+      "arcs": 92,
+      "warnings": []
+    },
+    "image_size": [
+      3680,
+      2280
+    ],
+    "ink_ratio": 0.081016,
+    "px_per_mm": 17.0661,
+    "aperture_sizes_px": {
+      "10": 6.827,
+      "11": 4.265,
+      "12": 2.601,
+      "13": 3.411,
+      "14": 2.167,
+      "15": 1.708,
+      "16": 4.335,
+      "17": 8.67,
+      "18": 1.0,
+      "19": 5.202,
+      "20": 2.562,
+      "21": 1.0,
+      "22": 47.787
+    },
+    "warnings": []
+  },
+  "artifact_analysis": {
+    "legacy": {
+      "ink_ratio": 0.152587,
+      "components": 71,
+      "largest_area_px": 1368118,
+      "largest_width_px": 3277,
+      "largest_height_px": 2280,
+      "max_component_width_px": 3277
+    },
+    "clean": {
+      "ink_ratio": 0.081016,
+      "components": 1349,
+      "largest_area_px": 8637,
+      "largest_width_px": 202,
+      "largest_height_px": 171,
+      "max_component_width_px": 310
+    },
+    "old_only_ink_pixels_removed": 612692,
+    "new_only_ink_pixels_covered": 103223,
+    "diagnosis": "旧图最大连通域跨越整板，是 G36/G37 区域串接伪影；干净图最大连通域缩到单个器件丝印尺度，证明蓝线不是 PCB 缺陷或检测标注。"
+  },
+  "correlation": {
+    "method": "去均值归一化互相关；ROI 中心取旧报告 inspection_result.json，窗口 2.2×ROI 宽高；±12px 平移搜索用 borderValue=b.mean()",
+    "legacy_roi": {
+      "legacy_render": [
+        {
+          "designator": "U26",
+          "roi": [
+            695.61,
+            887.28,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.2628,
+          "gto_x_current_best_shift": 0.2933,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.248,
+          "reference_x_current_in_place": 0.784,
+          "ink_ratio": 0.2281
+        },
+        {
+          "designator": "U27",
+          "roi": [
+            710.77,
+            1203.53,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.2496,
+          "gto_x_current_best_shift": 0.2674,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2299,
+          "reference_x_current_in_place": 0.7627,
+          "ink_ratio": 0.2404
+        },
+        {
+          "designator": "U28",
+          "roi": [
+            723.63,
+            1506.64,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.2862,
+          "gto_x_current_best_shift": 0.2893,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2645,
+          "reference_x_current_in_place": 0.7753,
+          "ink_ratio": 0.2062
+        },
+        {
+          "designator": "U29",
+          "roi": [
+            736.77,
+            1816.25,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.2565,
+          "gto_x_current_best_shift": 0.2679,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2468,
+          "reference_x_current_in_place": 0.7579,
+          "ink_ratio": 0.2426
+        },
+        {
+          "designator": "U42",
+          "roi": [
+            2846.92,
+            1797.31,
+            38.23,
+            69.28
+          ],
+          "gto_x_current_in_place": 0.003,
+          "gto_x_current_best_shift": 0.0235,
+          "best_dx_px": 7,
+          "best_dy_px": -10,
+          "gto_x_reference_in_place": 0.0529,
+          "reference_x_current_in_place": 0.4654,
+          "ink_ratio": 0.366
+        },
+        {
+          "designator": "U46",
+          "roi": [
+            2707.81,
+            1831.64,
+            95.59,
+            71.67
+          ],
+          "gto_x_current_in_place": 0.0706,
+          "gto_x_current_best_shift": 0.0795,
+          "best_dx_px": 10,
+          "best_dy_px": -3,
+          "gto_x_reference_in_place": 0.0504,
+          "reference_x_current_in_place": 0.3068,
+          "ink_ratio": 0.3151
+        },
+        {
+          "designator": "U52",
+          "roi": [
+            2435.32,
+            1898.65,
+            95.59,
+            71.67
+          ],
+          "gto_x_current_in_place": 0.1988,
+          "gto_x_current_best_shift": 0.2005,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.1839,
+          "reference_x_current_in_place": 0.7415,
+          "ink_ratio": 0.1455
+        },
+        {
+          "designator": "R99",
+          "roi": [
+            2579.32,
+            92.56,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.3996,
+          "gto_x_current_best_shift": 0.457,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2919,
+          "reference_x_current_in_place": 0.6769,
+          "ink_ratio": 0.3345
+        },
+        {
+          "designator": "D19",
+          "roi": [
+            1313.27,
+            1446.71,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.1868,
+          "gto_x_current_best_shift": 0.2228,
+          "best_dx_px": 1,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.1697,
+          "reference_x_current_in_place": 0.4385,
+          "ink_ratio": 0.4164
+        }
+      ],
+      "clean_render": [
+        {
+          "designator": "U26",
+          "roi": [
+            695.61,
+            887.28,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3811,
+          "gto_x_current_best_shift": 0.4223,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3594,
+          "reference_x_current_in_place": 0.784,
+          "ink_ratio": 0.1338
+        },
+        {
+          "designator": "U27",
+          "roi": [
+            710.77,
+            1203.53,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3808,
+          "gto_x_current_best_shift": 0.4075,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3558,
+          "reference_x_current_in_place": 0.7627,
+          "ink_ratio": 0.1276
+        },
+        {
+          "designator": "U28",
+          "roi": [
+            723.63,
+            1506.64,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3985,
+          "gto_x_current_best_shift": 0.4023,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.372,
+          "reference_x_current_in_place": 0.7753,
+          "ink_ratio": 0.1208
+        },
+        {
+          "designator": "U29",
+          "roi": [
+            736.77,
+            1816.25,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3952,
+          "gto_x_current_best_shift": 0.4118,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3905,
+          "reference_x_current_in_place": 0.7579,
+          "ink_ratio": 0.1255
+        },
+        {
+          "designator": "U42",
+          "roi": [
+            2846.92,
+            1797.31,
+            38.23,
+            69.28
+          ],
+          "gto_x_current_in_place": -0.0269,
+          "gto_x_current_best_shift": 0.0154,
+          "best_dx_px": 8,
+          "best_dy_px": -2,
+          "gto_x_reference_in_place": 0.0823,
+          "reference_x_current_in_place": 0.4654,
+          "ink_ratio": 0.0791
+        },
+        {
+          "designator": "U46",
+          "roi": [
+            2707.81,
+            1831.64,
+            95.59,
+            71.67
+          ],
+          "gto_x_current_in_place": 0.1281,
+          "gto_x_current_best_shift": 0.1287,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.0751,
+          "reference_x_current_in_place": 0.3068,
+          "ink_ratio": 0.1171
+        },
+        {
+          "designator": "U52",
+          "roi": [
+            2435.32,
+            1898.65,
+            95.59,
+            71.67
+          ],
+          "gto_x_current_in_place": 0.2605,
+          "gto_x_current_best_shift": 0.2615,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2391,
+          "reference_x_current_in_place": 0.7415,
+          "ink_ratio": 0.1023
+        },
+        {
+          "designator": "R99",
+          "roi": [
+            2579.32,
+            92.56,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.4515,
+          "gto_x_current_best_shift": 0.5233,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3273,
+          "reference_x_current_in_place": 0.6769,
+          "ink_ratio": 0.247
+        },
+        {
+          "designator": "D19",
+          "roi": [
+            1313.27,
+            1446.71,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.2867,
+          "gto_x_current_best_shift": 0.3362,
+          "best_dx_px": 1,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2819,
+          "reference_x_current_in_place": 0.4385,
+          "ink_ratio": 0.3219
+        }
+      ]
+    },
+    "cad_truth_roi": {
+      "source": "projects\\OTM500\\components.json",
+      "clean_render": [
+        {
+          "designator": "U26",
+          "roi": [
+            695.61,
+            887.28,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3811,
+          "gto_x_current_best_shift": 0.4223,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3594,
+          "reference_x_current_in_place": 0.784,
+          "ink_ratio": 0.1338
+        },
+        {
+          "designator": "U27",
+          "roi": [
+            710.77,
+            1203.53,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3808,
+          "gto_x_current_best_shift": 0.4075,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3558,
+          "reference_x_current_in_place": 0.7627,
+          "ink_ratio": 0.1276
+        },
+        {
+          "designator": "U28",
+          "roi": [
+            723.63,
+            1506.64,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3985,
+          "gto_x_current_best_shift": 0.4023,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.372,
+          "reference_x_current_in_place": 0.7753,
+          "ink_ratio": 0.1208
+        },
+        {
+          "designator": "U29",
+          "roi": [
+            736.77,
+            1816.25,
+            119.48,
+            119.44
+          ],
+          "gto_x_current_in_place": 0.3952,
+          "gto_x_current_best_shift": 0.4118,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3905,
+          "reference_x_current_in_place": 0.7579,
+          "ink_ratio": 0.1255
+        },
+        {
+          "designator": "U42",
+          "roi": [
+            2828.73,
+            1814.99,
+            72.84,
+            41.88
+          ],
+          "gto_x_current_in_place": -0.0805,
+          "gto_x_current_best_shift": -0.0059,
+          "best_dx_px": 8,
+          "best_dy_px": 5,
+          "gto_x_reference_in_place": 0.0351,
+          "reference_x_current_in_place": 0.3918,
+          "ink_ratio": 0.0768
+        },
+        {
+          "designator": "U46",
+          "roi": [
+            2649.38,
+            1800.98,
+            210.29,
+            152.89
+          ],
+          "gto_x_current_in_place": 0.2904,
+          "gto_x_current_best_shift": 0.2904,
+          "best_dx_px": 0,
+          "best_dy_px": 0,
+          "gto_x_reference_in_place": 0.2354,
+          "reference_x_current_in_place": 0.5707,
+          "ink_ratio": 0.0889
+        },
+        {
+          "designator": "U52",
+          "roi": [
+            2422.42,
+            1858.63,
+            121.39,
+            151.69
+          ],
+          "gto_x_current_in_place": 0.3365,
+          "gto_x_current_best_shift": 0.3378,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3004,
+          "reference_x_current_in_place": 0.7221,
+          "ink_ratio": 0.1036
+        },
+        {
+          "designator": "R99",
+          "roi": [
+            2579.32,
+            92.56,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.4515,
+          "gto_x_current_best_shift": 0.5233,
+          "best_dx_px": 0,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.3273,
+          "reference_x_current_in_place": 0.6769,
+          "ink_ratio": 0.247
+        },
+        {
+          "designator": "D19",
+          "roi": [
+            1328.66,
+            1447.23,
+            40.97,
+            20.48
+          ],
+          "gto_x_current_in_place": 0.2559,
+          "gto_x_current_best_shift": 0.2908,
+          "best_dx_px": 1,
+          "best_dy_px": -1,
+          "gto_x_reference_in_place": 0.2577,
+          "reference_x_current_in_place": 0.4304,
+          "ink_ratio": 0.2405
+        }
+      ]
+    },
+    "summary": {
+      "legacy_gto_x_current_mean": 0.2127,
+      "clean_gto_x_current_mean": 0.2951,
+      "clean_reference_x_current_mean": 0.6343,
+      "delta_clean_minus_legacy": 0.0824
+    }
+  },
+  "orientation_gain": {
+    "method": "GTO 0°/180°/镜像LR 的梯度幅值 NCC；dy ±10px、dx ±3px；门槛 0.15",
+    "legacy_render": [
+      {
+        "designator": "U26",
+        "0": 0.077,
+        "180": 0.034,
+        "mirror_lr": 0.0429,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "U46",
+        "0": 0.0494,
+        "180": 0.0737,
+        "mirror_lr": -0.0128,
+        "best_variant": "180",
+        "gain_over_0deg": 0.0243,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "R99",
+        "0": 0.1989,
+        "180": -0.0269,
+        "mirror_lr": 0.1898,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "D19",
+        "0": 0.1615,
+        "180": 0.1153,
+        "mirror_lr": 0.1055,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      }
+    ],
+    "clean_render": [
+      {
+        "designator": "U26",
+        "0": 0.191,
+        "180": -0.0047,
+        "mirror_lr": 0.0399,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "U46",
+        "0": 0.1782,
+        "180": 0.1091,
+        "mirror_lr": 0.042,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "R99",
+        "0": 0.2994,
+        "180": 0.0008,
+        "mirror_lr": 0.2044,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      },
+      {
+        "designator": "D19",
+        "0": 0.3178,
+        "180": 0.1507,
+        "mirror_lr": 0.2035,
+        "best_variant": "0",
+        "gain_over_0deg": 0.0,
+        "meets_0_15_gate": false
+      }
+    ],
+    "max_clean_gain": 0.0,
+    "meets_0_15_gate": false
+  },
+  "evidence_files": [
+    "reports\\Altium输出目录评估_20261110\\gto_render.png",
+    "reports\\Altium输出目录评估_20261110\\U46_gto_overlay.png",
+    "reports\\Altium输出目录评估_20261110\\gto_render_legacy_桥接伪影.png",
+    "reports\\Altium输出目录评估_20261110\\U46_gto_overlay_legacy_桥接伪影.png",
+    "reports\\Altium输出目录评估_20261110\\GTO_蓝线伪影修正对照_全板.png",
+    "reports\\Altium输出目录评估_20261110\\GTO_蓝线伪影修正对照_U46.png"
+  ],
+  "conclusion": {
+    "blue_lines": "确认为 G36/G37 区域桥接渲染伪影，不是 PCB 缺陷或检测标注；已用干净渲染替换报告证据图。",
+    "silk_weighting": "干净 GTO 与当前表面光的相关仍显著低于两张表面光图之间的相关，方向增益最大也未达 0.15；丝印只能作辅助旁证，不能作为置信度主权重或方向主判据。",
+    "image_naming": "旧报告中的‘背光’列实际为样板 0010 的彩色表面光基准图，本文已更正列名。"
+  }
+}

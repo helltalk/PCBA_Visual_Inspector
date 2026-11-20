@@ -1,0 +1,137 @@
+{
+  "format": "PVI_PROJECT",
+  "version": "0.1.0",
+  "model": "OTM500",
+  "pcba_name": "OTM500 数据采集板（下位机主控板）",
+  "archive_id": "001",
+  "created_at": "2026-11-06 09:20:00",
+  "note": "出厂示例工程：真实 BOM + Altium Pick&Place + VMS 3020H 背光整板图",
+  "files": {
+    "bom": "projects/OTM500/bom/1.xlsx",
+    "bom_sha256": "79a44ac5c485b96cb1b499127de04c55bec199b06fda5607d53dd88cb79b65b7",
+    "pickplace": "projects/OTM500/coordinates/Pick Place for Data acquisition.csv",
+    "pickplace_sha256": "09fd9a63c6b79e057aaa2e382959916d9b3de40c0d2288c7a18ceb46ef7a9855",
+    "reference_top_backlight": "projects/OTM500/reference/top_backlight.bmp",
+    "reference_sha256": "e402c97ce49f708f1f5fa4520f6a1c9e7d973642cda8eda621164ebae4ad3549",
+    "reference_top_surface": null,
+    "reference_bottom_backlight": null,
+    "reference_bottom_surface": null,
+    "calibration": "calibration/calibration.json",
+    "components": "components.json"
+  },
+  "imaging": {
+    "device": "万濠 VMS 3020H",
+    "resolution": [
+      3680,
+      2280
+    ],
+    "mode": "低倍率整板一次成像",
+    "light": "背光投影（可切换表面光）",
+    "stitching": false
+  },
+  "sources": {
+    "units": "mil",
+    "top_layer": 440,
+    "bottom_layer": 129,
+    "total": 569
+  },
+  "rules_version": "rules-0.1.0",
+  "inspection_scope": {
+    "version": "scope-0.1.0",
+    "mode": "designator_prefix",
+    "preset": "recommended",
+    "default_checks": [
+      "missing",
+      "offset",
+      "rotation",
+      "orientation"
+    ],
+    "groups": [
+      {
+        "name": "IC / 集成电路",
+        "prefixes": [
+          "U"
+        ],
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ]
+      },
+      {
+        "name": "电阻",
+        "prefixes": [
+          "R"
+        ],
+        "checks": [
+          "missing"
+        ]
+      },
+      {
+        "name": "电容",
+        "prefixes": [
+          "C"
+        ],
+        "checks": [
+          "missing"
+        ]
+      },
+      {
+        "name": "电感",
+        "prefixes": [
+          "L"
+        ],
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ]
+      },
+      {
+        "name": "二极管 / 分立半导体",
+        "prefixes": [
+          "D",
+          "Q"
+        ],
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ]
+      },
+      {
+        "name": "连接器",
+        "prefixes": [
+          "P",
+          "J",
+          "CN"
+        ],
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ]
+      },
+      {
+        "name": "晶振 / 其他",
+        "prefixes": [
+          "Y",
+          "Z",
+          "F"
+        ],
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ]
+      }
+    ],
+    "note": "按位号前缀分组；关闭的检验项仍测量并把观测值写入备注，但不参与判定。"
+  },
+  "scope_updated_at": "2026-11-11 09:50:17"
+}

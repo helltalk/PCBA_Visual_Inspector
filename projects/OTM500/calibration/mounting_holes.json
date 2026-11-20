@@ -1,0 +1,30 @@
+{
+  "holes": [
+    {
+      "name": "H937",
+      "x_mm": 5.999988,
+      "y_mm": 5.999988,
+      "diameter_mm": 3.50012
+    },
+    {
+      "name": "H938",
+      "x_mm": 189.00012999999998,
+      "y_mm": 5.999988,
+      "diameter_mm": 3.50012
+    },
+    {
+      "name": "H940",
+      "x_mm": 5.999988,
+      "y_mm": 124.000006,
+      "diameter_mm": 3.50012
+    },
+    {
+      "name": "H939",
+      "x_mm": 189.00012999999998,
+      "y_mm": 124.000006,
+      "diameter_mm": 3.50012
+    }
+  ],
+  "source_file": "E:/AI应用/PCBA/Project Outputs for OTM_500_Data acquisition/Project Outputs for OTM_500_Data acquisition/Data acquisition.TXT",
+  "note": "四安装孔 CAD 坐标，由机械层/坐标表导入"
+}

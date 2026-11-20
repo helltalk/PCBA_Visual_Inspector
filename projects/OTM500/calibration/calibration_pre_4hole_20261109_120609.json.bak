@@ -1,0 +1,96 @@
+{
+  "format": "PVI_CALIBRATION",
+  "version": "0.1.0",
+  "model": "OTM500",
+  "cad_units": "mil",
+  "sources": {
+    "bom": "projects/OTM500/bom/1.xlsx",
+    "pnp": "projects/OTM500/coordinates/Pick Place for Data acquisition.csv",
+    "reference": "projects/OTM500/reference/top_backlight.bmp"
+  },
+  "notes": "出厂示例参考标定，请用【坐标标定】向导采集真实基准点后替换。",
+  "updated_at": "2026-11-06 09:22:48",
+  "top": {
+    "side": "top",
+    "level1": {
+      "method": "direct",
+      "px_per_mm_x": 16.69291338582677,
+      "px_per_mm_y": 16.69291338582677,
+      "image_width_px": 3680,
+      "image_height_px": 2280,
+      "board_width_mm": 0.0,
+      "board_height_mm": 0.0,
+      "measured_segments": [],
+      "note": "由历史粗标定 px/mil=0.424 换算得到 px/mm，非 VMS 独立尺寸实测；请在【坐标标定】向导输入 PCB 实测长宽并用 ≥3 个基准点重新拟合"
+    },
+    "fiducials": [],
+    "mode": "affine",
+    "transform": {
+      "model": "affine",
+      "params": [
+        16.69291338582677,
+        0.0,
+        0.0,
+        -16.69291338582677,
+        207.7,
+        2238.0
+      ],
+      "geometry": {
+        "a_b_c_d_tx_ty": [
+          16.69291339,
+          0.0,
+          0.0,
+          -16.69291339,
+          207.7,
+          2238.0
+        ],
+        "scale_px_per_mm_x": 16.69291,
+        "scale_px_per_mm_y": 16.69291,
+        "rotation_deg": 0.0,
+        "determinant": -278.653357,
+        "mirrored": true,
+        "mm_per_pixel_x": 0.059906,
+        "mm_per_pixel_y": 0.059906
+      }
+    },
+    "evaluation": {
+      "status": "UNVERIFIED",
+      "rms_px": null,
+      "max_px": null,
+      "points": 0,
+      "per_point": []
+    },
+    "verified": false,
+    "verified_note": "参考值：由历史工程粗标定导入，未经 ≥3 基准点验证，禁止作为正式检验依据",
+    "mirror_x_estimate": false,
+    "created_at": "2026-11-06 09:22:48",
+    "reference_image": "top_backlight.bmp",
+    "reference_sha256": "e402c97ce49f708f1f5fa4520f6a1c9e7d973642cda8eda621164ebae4ad3549",
+    "version": "cal-0.1.0-reference"
+  },
+  "bottom": {
+    "side": "bottom",
+    "level1": {
+      "method": "board_size",
+      "px_per_mm_x": 0.0,
+      "px_per_mm_y": 0.0,
+      "image_width_px": 0,
+      "image_height_px": 0,
+      "board_width_mm": 0.0,
+      "board_height_mm": 0.0,
+      "measured_segments": [],
+      "note": ""
+    },
+    "fiducials": [],
+    "mode": "affine",
+    "transform": {},
+    "evaluation": {},
+    "verified": false,
+    "verified_note": "",
+    "mirror_x_estimate": false,
+    "created_at": "",
+    "reference_image": "",
+    "reference_sha256": "",
+    "version": "cal-0.1.0"
+  }
+}

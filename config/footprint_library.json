@@ -1,0 +1,6063 @@
+{
+  "meta": {
+    "title": "封装本体尺寸参考库（单位 mm）",
+    "warning": "body_candidates_mm 是 PcbLib 丝印/机械层候选，不等于真实本体；片式阻容的丝印常是避让框。只有 selected_body_mm=true 的条目允许覆盖运行库；.Net 只提供已连接引脚数，绝不用于过滤 PcbLib 物理 pad。",
+    "priority": "① .PcbLib 设计真值（仅 selected_body_mm 明确覆盖）→ ② 本库最长关键字规则 → ③ 从封装名解析公制/英制尺寸代码 → ④ 默认值并标记 ESTIMATED；pad_center 只对图像判决为 pnp_is_footprint_origin 的封装启用旋转补偿。",
+    "version": "footprints-0.3.0",
+    "pad_truth": "pad-truth-0.1.0"
+  },
+  "default": {
+    "body_mm": [
+      2.0,
+      1.2
+    ],
+    "family": "GENERIC",
+    "estimated": true
+  },
+  "rules": [
+    {
+      "patterns": [
+        "CAP_8*10.5"
+      ],
+      "body_mm": [
+        8.0,
+        10.5
+      ],
+      "family": "ELECTROLYTIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "CAP_10*10.5"
+      ],
+      "body_mm": [
+        10.0,
+        10.5
+      ],
+      "family": "ELECTROLYTIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "CAP_4*6.1"
+      ],
+      "body_mm": [
+        4.0,
+        6.1
+      ],
+      "family": "ELECTROLYTIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "LQFP100-14X14MM"
+      ],
+      "body_mm": [
+        14.0,
+        14.0
+      ],
+      "family": "QFP",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SMB_V-RJ45"
+      ],
+      "body_mm": [
+        16.0,
+        14.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "PHB_2.0_2X7"
+      ],
+      "body_mm": [
+        16.0,
+        5.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "CR4532-1812"
+      ],
+      "body_mm": [
+        4.5,
+        3.2
+      ],
+      "family": "CHIP_1812",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "CR3216-1206"
+      ],
+      "body_mm": [
+        3.2,
+        1.6
+      ],
+      "family": "CHIP_1206",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "CR1608-0603"
+      ],
+      "body_mm": [
+        1.6,
+        0.8
+      ],
+      "family": "CHIP_0603",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "CR1005-0402"
+      ],
+      "body_mm": [
+        1.0,
+        0.5
+      ],
+      "family": "CHIP_0402",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "3225_16M"
+      ],
+      "body_mm": [
+        3.2,
+        2.5
+      ],
+      "family": "CRYSTAL",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "1515(4040)"
+      ],
+      "body_mm": [
+        4.0,
+        4.0
+      ],
+      "family": "INDUCTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SOD-123FL"
+      ],
+      "body_mm": [
+        2.7,
+        1.6
+      ],
+      "family": "DIODE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "DALTSSOP20"
+      ],
+      "body_mm": [
+        6.5,
+        4.4
+      ],
+      "family": "SOIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "G2409S-1WR2"
+      ],
+      "body_mm": [
+        12.0,
+        8.0
+      ],
+      "family": "MODULE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "0154003.DRT"
+      ],
+      "body_mm": [
+        6.0,
+        2.5
+      ],
+      "family": "FUSE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "CP_20_4_1"
+      ],
+      "body_mm": [
+        20.0,
+        4.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "TO252-3L"
+      ],
+      "body_mm": [
+        6.5,
+        6.0
+      ],
+      "family": "SOT_POWER",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SOT223_M"
+      ],
+      "body_mm": [
+        6.5,
+        3.5
+      ],
+      "family": "SOT_POWER",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "D2PAK_M"
+      ],
+      "body_mm": [
+        10.0,
+        9.0
+      ],
+      "family": "SOT_POWER",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "DBV6"
+      ],
+      "body_mm": [
+        1.753,
+        3.048
+      ],
+      "family": "DIODE",
+      "estimated": false,
+      "source": "PcbLib",
+      "body_source": "silk",
+      "pad_center_mm": [
+        0.0,
+        0.0
+      ],
+      "origin_semantics": "pnp_is_pad_center"
+    },
+    {
+      "patterns": [
+        "DBZ0003A_L"
+      ],
+      "body_mm": [
+        2.9,
+        1.6
+      ],
+      "family": "SOIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SO-16_M",
+        "SO16"
+      ],
+      "body_mm": [
+        10.0,
+        4.0
+      ],
+      "family": "SOIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SO-8C_N",
+        "SO-8_N",
+        "SO8_N",
+        "SO8"
+      ],
+      "body_mm": [
+        5.0,
+        4.0
+      ],
+      "family": "SOIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SOP_6",
+        "SOP6"
+      ],
+      "body_mm": [
+        8.8,
+        6.4
+      ],
+      "family": "SOIC",
+      "estimated": false,
+      "source": "PcbLib",
+      "body_source": "silk",
+      "pad_center_mm": [
+        0.0,
+        0.0
+      ],
+      "origin_semantics": "pnp_is_pad_center"
+    },
+    {
+      "patterns": [
+        "SOP_4",
+        "SOP4"
+      ],
+      "body_mm": [
+        5.08,
+        6.35
+      ],
+      "family": "SOIC",
+      "estimated": false,
+      "source": "PcbLib",
+      "body_source": "silk",
+      "pad_center_mm": [
+        2.54,
+        3.175
+      ],
+      "origin_semantics": "pnp_is_pad_center"
+    },
+    {
+      "patterns": [
+        "TSSOP24"
+      ],
+      "body_mm": [
+        7.8,
+        4.4
+      ],
+      "family": "SOIC",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "TQFN-32"
+      ],
+      "body_mm": [
+        5.0,
+        5.0
+      ],
+      "family": "QFP",
+      "estimated": false,
+      "source": "PcbLib",
+      "body_source": "silk",
+      "pad_center_mm": [
+        -2.5,
+        1.75
+      ],
+      "origin_semantics": "pnp_is_pad_center"
+    },
+    {
+      "patterns": [
+        "NRS5040"
+      ],
+      "body_mm": [
+        5.0,
+        5.0
+      ],
+      "family": "INDUCTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "MF05A_N"
+      ],
+      "body_mm": [
+        5.0,
+        3.0
+      ],
+      "family": "INDUCTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "11-4M1S"
+      ],
+      "body_mm": [
+        12.0,
+        6.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "JS-1391"
+      ],
+      "body_mm": [
+        6.0,
+        5.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "XH-2"
+      ],
+      "body_mm": [
+        6.0,
+        4.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "XH-3"
+      ],
+      "body_mm": [
+        8.0,
+        4.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "XH-4"
+      ],
+      "body_mm": [
+        10.0,
+        4.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "XH-6"
+      ],
+      "body_mm": [
+        14.0,
+        4.0
+      ],
+      "family": "CONNECTOR",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "C1210_M"
+      ],
+      "body_mm": [
+        3.2,
+        2.5
+      ],
+      "family": "CHIP_1210",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "C1206",
+        "R1206"
+      ],
+      "body_mm": [
+        3.2,
+        1.6
+      ],
+      "family": "CHIP_1206",
+      "estimated": false,
+      "source": "PcbLib/EIA",
+      "body_source": "EIA",
+      "pad_center_mm": [
+        1.7145,
+        0.0
+      ],
+      "origin_semantics": "pnp_is_footprint_origin"
+    },
+    {
+      "patterns": [
+        "3216",
+        "1206"
+      ],
+      "body_mm": [
+        3.2,
+        1.6
+      ],
+      "family": "CHIP_1206",
+      "estimated": false,
+      "source": "EIA",
+      "body_source": "EIA"
+    },
+    {
+      "patterns": [
+        "3224W"
+      ],
+      "body_mm": [
+        3.2,
+        2.4
+      ],
+      "family": "TANTALUM",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "6032"
+      ],
+      "body_mm": [
+        6.0,
+        3.2
+      ],
+      "family": "TANTALUM",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "3528"
+      ],
+      "body_mm": [
+        3.5,
+        2.8
+      ],
+      "family": "TANTALUM",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "6-0805_M",
+        "0805",
+        "2012"
+      ],
+      "body_mm": [
+        2.0,
+        1.25
+      ],
+      "family": "CHIP_0805",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "D0603"
+      ],
+      "body_mm": [
+        1.6,
+        0.8
+      ],
+      "family": "DIODE",
+      "estimated": false,
+      "source": "PcbLib/EIA",
+      "body_source": "EIA",
+      "pad_center_mm": [
+        0.889,
+        0.0
+      ],
+      "origin_semantics": "pnp_is_footprint_origin"
+    },
+    {
+      "patterns": [
+        "0603",
+        "1608"
+      ],
+      "body_mm": [
+        1.6,
+        0.8
+      ],
+      "family": "CHIP_0603",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "0402",
+        "1005"
+      ],
+      "body_mm": [
+        1.0,
+        0.5
+      ],
+      "family": "CHIP_0402",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "1812",
+        "4532"
+      ],
+      "body_mm": [
+        4.5,
+        3.2
+      ],
+      "family": "CHIP_1812",
+      "estimated": false
+    },
+    {
+      "patterns": [
+        "SMA"
+      ],
+      "body_mm": [
+        4.5,
+        2.5
+      ],
+      "family": "DIODE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SMB"
+      ],
+      "body_mm": [
+        5.0,
+        3.0
+      ],
+      "family": "DIODE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "DO-41"
+      ],
+      "body_mm": [
+        5.0,
+        2.5
+      ],
+      "family": "DIODE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "SOT-23"
+      ],
+      "body_mm": [
+        2.9,
+        1.6
+      ],
+      "family": "DIODE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "49S"
+      ],
+      "body_mm": [
+        11.0,
+        4.5
+      ],
+      "family": "CRYSTAL",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "MXA14A"
+      ],
+      "body_mm": [
+        10.0,
+        6.0
+      ],
+      "family": "MODULE",
+      "estimated": true
+    },
+    {
+      "patterns": [
+        "DBQ0016A"
+      ],
+      "body_mm": [
+        5.0,
+        4.0
+      ],
+      "family": "SOIC",
+      "estimated": true
+    }
+  ],
+  "name_parsers": [
+    {
+      "id": "metric_4digit",
+      "description": "1608/1005/4532 等 EIA 公制代码，前两位=长(mm×0.1)，后两位=宽(mm×0.1)",
+      "example": "CR1608-0603 → 1.6×0.8mm"
+    },
+    {
+      "id": "star_mm",
+      "description": "Cap_8*10.5 形式，直接取两个 mm 数值",
+      "example": "Cap_8*10.5 → 8.0×10.5mm"
+    },
+    {
+      "id": "x_mm",
+      "description": "14x14mm 形式，直接取两个 mm 数值",
+      "example": "LQFP100-14x14mm → 14×14mm"
+    },
+    {
+      "id": "imperial_4digit",
+      "description": "0603/0402/0805/1206 英制代码，查内置英制→公制表",
+      "example": "0603 → 1.6×0.8mm"
+    }
+  ],
+  "pcblib_truth": {
+    "version": "pcblib-truth-0.1.0",
+    "source": "Altium .PcbLib",
+    "source_file": "E:/AI应用/PCBA/Project Outputs for OTM_500_Data acquisition/Data acquisition.PcbLib",
+    "netlist_file": "E:/AI应用/PCBA/Project Outputs for OTM_500_Data acquisition/Generated Data acquisition.Net",
+    "enabled": true,
+    "apply_body": true,
+    "apply_pad_center": true,
+    "note": "物理 pad 数来自 .PcbLib；.Net 仅提供已连接引脚数旁证。pad_center_mm 是 signal_pads() 的焊盘阵列外接框中心。selected_body_mm 只有 4 个经 PcbLib 丝印+实物核对的封装启用；其余 body_candidates_mm 只是候选（片式阻容丝印常是避让框）。origin_semantics 由真实图 A/B 判决得出，unknown 一律不补偿。",
+    "name_collisions": {
+      "so8n": [
+        "SO-8_N",
+        "SO8_N"
+      ]
+    },
+    "footprint_count": 54,
+    "component_count_in_net": 569,
+    "footprints": {
+      "0154003.DRT": {
+        "source": "PcbLib",
+        "pcblib_name": "0154003.DRT",
+        "normalized_name": "0154003.drt",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          3.22,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            11.43,
+            5.08
+          ],
+          "pad_bbox": [
+            10.68,
+            3.81
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 3.22,
+            "y_mm": 0.0,
+            "w_mm": 4.24,
+            "h_mm": 3.81,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -3.22,
+            "y_mm": 0.0,
+            "w_mm": 4.24,
+            "h_mm": 3.81,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "11-4M1S": {
+        "source": "PcbLib",
+        "pcblib_name": "11-4M1S",
+        "normalized_name": "114m1s",
+        "pad_count": 4,
+        "signal_pad_count": 4,
+        "thermal_via_count": 0,
+        "net_connected_pins": 4,
+        "pin1_local_mm": [
+          -1.27,
+          -3.5
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.08,
+            6.35
+          ],
+          "pad_bbox": [
+            3.54,
+            9.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -1.27,
+            "y_mm": -3.5,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 1.27,
+            "y_mm": -3.5,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -1.27,
+            "y_mm": 3.5,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 1.27,
+            "y_mm": 3.5,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "1515(4040)": {
+        "source": "PcbLib",
+        "pcblib_name": "1515(4040)",
+        "normalized_name": "15154040",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.8,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.334,
+            5.5
+          ],
+          "pad_bbox": [
+            5.4,
+            3.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.8,
+            "y_mm": 0.0,
+            "w_mm": 1.8,
+            "h_mm": 3.0,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.8,
+            "y_mm": 0.0,
+            "w_mm": 1.8,
+            "h_mm": 3.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "3216": {
+        "source": "PcbLib",
+        "pcblib_name": "3216",
+        "normalized_name": "3216",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          -1.397,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.334,
+            2.286
+          ],
+          "pad_bbox": [
+            4.318,
+            1.27
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": -2.794,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.27,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.27,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          -1.397,
+          0.0
+        ]
+      },
+      "3224W": {
+        "source": "PcbLib",
+        "pcblib_name": "3224W",
+        "normalized_name": "3224w",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -2.0,
+          1.15
+        ],
+        "pad_center_mm": [
+          0.175,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.0,
+            5.0
+          ],
+          "pad_bbox": [
+            5.65,
+            4.3
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": -2.0,
+            "y_mm": -1.15,
+            "w_mm": 1.3,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 2.0,
+            "y_mm": 0.0,
+            "w_mm": 2.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -2.0,
+            "y_mm": 1.15,
+            "w_mm": 1.3,
+            "h_mm": 2.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.175,
+          0.0
+        ]
+      },
+      "3225_16M": {
+        "source": "PcbLib",
+        "pcblib_name": "3225_16M",
+        "normalized_name": "322516m",
+        "pad_count": 4,
+        "signal_pad_count": 4,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -1.05,
+          -0.8
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            4.0,
+            3.2
+          ],
+          "pad_bbox": [
+            3.3,
+            2.7
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "3",
+            "x_mm": 1.05,
+            "y_mm": 0.8,
+            "w_mm": 1.2,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 1.05,
+            "y_mm": -0.8,
+            "w_mm": 1.2,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -1.05,
+            "y_mm": 0.8,
+            "w_mm": 1.2,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.05,
+            "y_mm": -0.8,
+            "w_mm": 1.2,
+            "h_mm": 1.1,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "3528": {
+        "source": "PcbLib",
+        "pcblib_name": "3528",
+        "normalized_name": "3528",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          -1.7145,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.604,
+            3.302
+          ],
+          "pad_bbox": [
+            5.334,
+            2.286
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": -3.429,
+            "y_mm": 0.0,
+            "w_mm": 1.905,
+            "h_mm": 2.286,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.905,
+            "h_mm": 2.286,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          -1.7145,
+          0.0
+        ]
+      },
+      "3528(B)": {
+        "source": "PcbLib",
+        "pcblib_name": "3528(B)",
+        "normalized_name": "3528b",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.4,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            0.0,
+            2.8
+          ],
+          "pad_bbox": [
+            4.4,
+            2.7
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 2.79999,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 2.7,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 2.7,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.4,
+          0.0
+        ]
+      },
+      "49S": {
+        "source": "PcbLib",
+        "pcblib_name": "49S",
+        "normalized_name": "49s",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          2.44,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.8,
+            4.7
+          ],
+          "pad_bbox": [
+            6.68,
+            1.8
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": -2.44,
+            "y_mm": 0.0,
+            "w_mm": 1.8,
+            "h_mm": 1.8,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": 2.44,
+            "y_mm": 0.0,
+            "w_mm": 1.8,
+            "h_mm": 1.8,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "6-0805_M": {
+        "source": "PcbLib",
+        "pcblib_name": "6-0805_M",
+        "normalized_name": "60805m",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            2.15,
+            1.4
+          ],
+          "silk": [
+            0.0,
+            1.3
+          ],
+          "pad_bbox": [
+            3.5,
+            1.4
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.0,
+            "y_mm": 0.0,
+            "w_mm": 1.5,
+            "h_mm": 1.4,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.0,
+            "y_mm": 0.0,
+            "w_mm": 1.5,
+            "h_mm": 1.4,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "6032": {
+        "source": "PcbLib",
+        "pcblib_name": "6032",
+        "normalized_name": "6032",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -2.5,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.3,
+            3.5
+          ],
+          "pad_bbox": [
+            7.6,
+            2.2
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.5,
+            "y_mm": 0.0,
+            "w_mm": 2.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 2.5,
+            "y_mm": 0.0,
+            "w_mm": 2.6,
+            "h_mm": 2.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "C1206": {
+        "source": "PcbLib",
+        "pcblib_name": "C1206",
+        "normalized_name": "c1206",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.7145,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            0.0,
+            1.65
+          ],
+          "pad_bbox": [
+            4.953,
+            1.524
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_footprint_origin",
+        "origin_evidence": "真实图 A/B 焊盘中心评分 A 胜：D0603 11/11、C1206 2/2、R1206 2/2；PnP 点贴近首焊盘/封装原点，必须按 R(rotation)·pad_center 补偿到阵列中心。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 3.429,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.7145,
+          0.0
+        ]
+      },
+      "C1210_M": {
+        "source": "PcbLib",
+        "pcblib_name": "C1210_M",
+        "normalized_name": "c1210m",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.55,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.4,
+            2.7
+          ],
+          "silk": [
+            0.8,
+            2.6
+          ],
+          "pad_bbox": [
+            5.9,
+            1.5
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.55,
+            "y_mm": 0.0,
+            "w_mm": 2.8,
+            "h_mm": 1.5,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.55,
+            "y_mm": 0.0,
+            "w_mm": 2.8,
+            "h_mm": 1.5,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "CP_20_4_1": {
+        "source": "PcbLib",
+        "pcblib_name": "CP_20_4_1",
+        "normalized_name": "cp2041",
+        "pad_count": 21,
+        "signal_pad_count": 21,
+        "thermal_via_count": 0,
+        "net_connected_pins": 20,
+        "pin1_local_mm": [
+          -2.392,
+          1.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.988,
+            3.988
+          ],
+          "silk": [
+            4.661,
+            3.988
+          ],
+          "pad_bbox": [
+            5.089,
+            6.597
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "21",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 2.1,
+            "h_mm": 2.1,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -2.392,
+            "y_mm": 1.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.392,
+            "y_mm": 0.5,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.392,
+            "y_mm": 0.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.392,
+            "y_mm": -0.5,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -2.392,
+            "y_mm": -1.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -1.0,
+            "y_mm": -2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": -0.5,
+            "y_mm": -2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 0.0,
+            "y_mm": -2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 0.5,
+            "y_mm": -2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 1.0,
+            "y_mm": -2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 2.392,
+            "y_mm": -1.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 2.392,
+            "y_mm": -0.5,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": 2.392,
+            "y_mm": 0.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 2.392,
+            "y_mm": 0.5,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 2.392,
+            "y_mm": 1.0,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": 1.0,
+            "y_mm": 2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "17",
+            "x_mm": 0.5,
+            "y_mm": 2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "18",
+            "x_mm": 0.0,
+            "y_mm": 2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "19",
+            "x_mm": -0.5,
+            "y_mm": 2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          },
+          {
+            "number": "20",
+            "x_mm": -1.0,
+            "y_mm": 2.392,
+            "w_mm": 0.3048,
+            "h_mm": 1.813,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "CR1005-0402": {
+        "source": "PcbLib",
+        "pcblib_name": "CR1005-0402",
+        "normalized_name": "cr10050402",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -0.65,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            3.0,
+            1.5
+          ],
+          "pad_bbox": [
+            2.2,
+            0.7
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 0.65,
+            "y_mm": 0.0,
+            "w_mm": 0.9,
+            "h_mm": 0.7,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -0.65,
+            "y_mm": 0.0,
+            "w_mm": 0.9,
+            "h_mm": 0.7,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "CR1608-0603": {
+        "source": "PcbLib",
+        "pcblib_name": "CR1608-0603",
+        "normalized_name": "cr16080603",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -0.85,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            3.6,
+            1.8
+          ],
+          "pad_bbox": [
+            2.8,
+            1.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 0.85,
+            "y_mm": 0.0,
+            "w_mm": 1.1,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -0.85,
+            "y_mm": 0.0,
+            "w_mm": 1.1,
+            "h_mm": 1.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "CR3216-1206": {
+        "source": "PcbLib",
+        "pcblib_name": "CR3216-1206",
+        "normalized_name": "cr32161206",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.4,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.2,
+            2.6
+          ],
+          "pad_bbox": [
+            4.4,
+            1.8
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.4,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.8,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.4,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.8,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "CR4532-1812": {
+        "source": "PcbLib",
+        "pcblib_name": "CR4532-1812",
+        "normalized_name": "cr45321812",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.95,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.6,
+            4.2
+          ],
+          "pad_bbox": [
+            5.8,
+            3.4
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.95,
+            "y_mm": 0.0,
+            "w_mm": 1.9,
+            "h_mm": 3.4,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.95,
+            "y_mm": 0.0,
+            "w_mm": 1.9,
+            "h_mm": 3.4,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "Cap 10_10.5": {
+        "source": "PcbLib",
+        "pcblib_name": "Cap 10_10.5",
+        "normalized_name": "cap1010.5",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          4.064
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            10.3,
+            10.3
+          ],
+          "pad_bbox": [
+            1.3,
+            11.328
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": -4.064,
+            "w_mm": 1.3,
+            "h_mm": 3.2,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 4.064,
+            "w_mm": 1.3,
+            "h_mm": 3.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "Cap 4_6.1": {
+        "source": "PcbLib",
+        "pcblib_name": "Cap 4_6.1",
+        "normalized_name": "cap46.1",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          1.524
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            4.3,
+            4.3
+          ],
+          "pad_bbox": [
+            0.8,
+            4.848
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 1.524,
+            "w_mm": 0.8,
+            "h_mm": 1.8,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": -1.524,
+            "w_mm": 0.8,
+            "h_mm": 1.8,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "Cap 8_10.5": {
+        "source": "PcbLib",
+        "pcblib_name": "Cap 8_10.5",
+        "normalized_name": "cap810.5",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          3.175
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            8.3,
+            8.3
+          ],
+          "pad_bbox": [
+            1.3,
+            9.25
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": -3.175,
+            "w_mm": 1.3,
+            "h_mm": 2.9,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 3.175,
+            "w_mm": 1.3,
+            "h_mm": 2.9,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "D0603": {
+        "source": "PcbLib",
+        "pcblib_name": "D0603",
+        "normalized_name": "d0603",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.039,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.889,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            3.832,
+            1.8
+          ],
+          "pad_bbox": [
+            2.8,
+            1.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_footprint_origin",
+        "origin_evidence": "真实图 A/B 焊盘中心评分 A 胜：D0603 11/11、C1206 2/2、R1206 2/2；PnP 点贴近首焊盘/封装原点，必须按 R(rotation)·pad_center 补偿到阵列中心。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.739,
+            "y_mm": 0.0,
+            "w_mm": 1.1,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.039,
+            "y_mm": 0.0,
+            "w_mm": 1.1,
+            "h_mm": 1.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.889,
+          0.0
+        ]
+      },
+      "D2PAK_M": {
+        "source": "PcbLib",
+        "pcblib_name": "D2PAK_M",
+        "normalized_name": "d2pakm",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -6.85,
+          2.54
+        ],
+        "pad_center_mm": [
+          0.65,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            9.0,
+            10.55
+          ],
+          "silk": [
+            1.25,
+            10.5
+          ],
+          "pad_bbox": [
+            16.6,
+            9.2
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -6.85,
+            "y_mm": 2.54,
+            "w_mm": 1.6,
+            "h_mm": 3.5,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -6.85,
+            "y_mm": -2.54,
+            "w_mm": 1.6,
+            "h_mm": 3.5,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 3.6,
+            "y_mm": 0.0,
+            "w_mm": 10.7,
+            "h_mm": 9.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.65,
+          0.0
+        ]
+      },
+      "DALTSSOP20": {
+        "source": "PcbLib",
+        "pcblib_name": "DALTSSOP20",
+        "normalized_name": "daltssop20",
+        "pad_count": 20,
+        "signal_pad_count": 20,
+        "thermal_via_count": 0,
+        "net_connected_pins": 20,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          2.925,
+          -2.925
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            2.48,
+            6.5
+          ],
+          "pad_bbox": [
+            7.55,
+            6.25
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": -0.65001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 0.0,
+            "y_mm": -1.3,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 0.0,
+            "y_mm": -1.95001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 0.0,
+            "y_mm": -2.59999,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": 0.0,
+            "y_mm": -3.25001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 0.0,
+            "y_mm": -3.90002,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 0.0,
+            "y_mm": -4.55,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 0.0,
+            "y_mm": -5.20001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 0.0,
+            "y_mm": -5.85,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "20",
+            "x_mm": 5.85,
+            "y_mm": 0.0,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "19",
+            "x_mm": 5.85,
+            "y_mm": -0.65001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "18",
+            "x_mm": 5.85,
+            "y_mm": -1.3,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "17",
+            "x_mm": 5.85,
+            "y_mm": -1.95001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": 5.85,
+            "y_mm": -2.59999,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 5.85,
+            "y_mm": -3.25001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 5.85,
+            "y_mm": -3.90002,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": 5.85,
+            "y_mm": -4.55,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 5.85,
+            "y_mm": -5.20001,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 5.85,
+            "y_mm": -5.85,
+            "w_mm": 1.7,
+            "h_mm": 0.4,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          2.925,
+          -2.925
+        ]
+      },
+      "DBQ0016A": {
+        "source": "PcbLib",
+        "pcblib_name": "DBQ0016A",
+        "normalized_name": "dbq0016a",
+        "pad_count": 16,
+        "signal_pad_count": 16,
+        "thermal_via_count": 0,
+        "net_connected_pins": 16,
+        "pin1_local_mm": [
+          -2.525,
+          2.2225
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.99,
+            5.0
+          ],
+          "silk": [
+            2.4,
+            5.0
+          ],
+          "pad_bbox": [
+            5.45,
+            6.395
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "16",
+            "x_mm": 2.525,
+            "y_mm": 2.2225,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 2.525,
+            "y_mm": 1.5875,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 2.525,
+            "y_mm": 0.9525,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": 2.525,
+            "y_mm": 0.3175,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 2.525,
+            "y_mm": -0.3175,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 2.525,
+            "y_mm": -0.9525,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 2.525,
+            "y_mm": -1.5875,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 2.525,
+            "y_mm": -2.2225,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": -2.525,
+            "y_mm": -2.2225,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": -2.525,
+            "y_mm": -1.5875,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -2.525,
+            "y_mm": -0.9525,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -2.525,
+            "y_mm": -0.3175,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.525,
+            "y_mm": 0.3175,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.525,
+            "y_mm": 0.9525,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.525,
+            "y_mm": 1.5875,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -2.525,
+            "y_mm": 2.2225,
+            "w_mm": 0.4,
+            "h_mm": 1.95,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "DBV6": {
+        "source": "PcbLib",
+        "pcblib_name": "DBV6",
+        "normalized_name": "dbv6",
+        "pad_count": 6,
+        "signal_pad_count": 6,
+        "thermal_via_count": 0,
+        "net_connected_pins": 6,
+        "pin1_local_mm": [
+          -1.1176,
+          0.95
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            1.753,
+            3.048
+          ],
+          "pad_bbox": [
+            3.708,
+            2.459
+          ]
+        },
+        "selected_body_mm": [
+          1.753,
+          3.048
+        ],
+        "body_source": "silk",
+        "apply_body": true,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "6",
+            "x_mm": 1.1176,
+            "y_mm": 0.95,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 1.1176,
+            "y_mm": 0.0,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 1.1176,
+            "y_mm": -0.95,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -1.1176,
+            "y_mm": -0.95,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -1.1176,
+            "y_mm": 0.0,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.1176,
+            "y_mm": 0.95,
+            "w_mm": 1.4732,
+            "h_mm": 0.5588,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "DBZ0003A_L": {
+        "source": "PcbLib",
+        "pcblib_name": "DBZ0003A_L",
+        "normalized_name": "dbz0003al",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -0.9,
+          0.95
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            2.515,
+            2.921
+          ],
+          "silk": [
+            0.5,
+            3.0
+          ],
+          "pad_bbox": [
+            2.4,
+            3.1
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -0.9,
+            "y_mm": 0.95,
+            "w_mm": 0.6,
+            "h_mm": 1.2,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -0.9,
+            "y_mm": -0.95,
+            "w_mm": 0.6,
+            "h_mm": 1.2,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 0.9,
+            "y_mm": 0.0,
+            "w_mm": 0.6,
+            "h_mm": 1.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "DO-41": {
+        "source": "PcbLib",
+        "pcblib_name": "DO-41",
+        "normalized_name": "do41",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -5.23,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.3,
+            2.8
+          ],
+          "pad_bbox": [
+            12.46,
+            2.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 5.23,
+            "y_mm": 0.0,
+            "w_mm": 2.0,
+            "h_mm": 2.0,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": -5.23,
+            "y_mm": 0.0,
+            "w_mm": 2.0,
+            "h_mm": 2.0,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "G2409S-1WR2": {
+        "source": "PcbLib",
+        "pcblib_name": "G2409S-1WR2",
+        "normalized_name": "g2409s1wr2",
+        "pad_count": 5,
+        "signal_pad_count": 5,
+        "thermal_via_count": 0,
+        "net_connected_pins": 5,
+        "pin1_local_mm": [
+          -6.35,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.27,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            20.32,
+            10.16
+          ],
+          "pad_bbox": [
+            16.764,
+            1.524
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "7",
+            "x_mm": 8.89,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 74
+          },
+          {
+            "number": "6",
+            "x_mm": 6.35,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 74
+          },
+          {
+            "number": "5",
+            "x_mm": 3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": -3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": -6.35,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.27,
+          0.0
+        ]
+      },
+      "JS-1391": {
+        "source": "PcbLib",
+        "pcblib_name": "JS-1391",
+        "normalized_name": "js1391",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.98,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            10.036,
+            9.0
+          ],
+          "pad_bbox": [
+            6.56,
+            4.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 3.96,
+            "y_mm": 0.0,
+            "w_mm": 2.6,
+            "h_mm": 4.0,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 2.6,
+            "h_mm": 4.0,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.98,
+          0.0
+        ]
+      },
+      "LQFP100-14x14mm": {
+        "source": "PcbLib",
+        "pcblib_name": "LQFP100-14x14mm",
+        "normalized_name": "lqfp10014x14mm",
+        "pad_count": 100,
+        "signal_pad_count": 100,
+        "thermal_via_count": 0,
+        "net_connected_pins": 65,
+        "pin1_local_mm": [
+          -7.75,
+          6.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            14.199,
+            14.199
+          ],
+          "silk": [
+            14.453,
+            14.453
+          ],
+          "pad_bbox": [
+            16.694,
+            15.805
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "100",
+            "x_mm": -6.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "99",
+            "x_mm": -5.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "98",
+            "x_mm": -5.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "97",
+            "x_mm": -4.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "96",
+            "x_mm": -4.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "95",
+            "x_mm": -3.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "94",
+            "x_mm": -3.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "93",
+            "x_mm": -2.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "92",
+            "x_mm": -2.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "91",
+            "x_mm": -1.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "90",
+            "x_mm": -1.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "89",
+            "x_mm": -0.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "88",
+            "x_mm": 0.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "87",
+            "x_mm": 0.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "86",
+            "x_mm": 1.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "85",
+            "x_mm": 1.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "84",
+            "x_mm": 2.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "83",
+            "x_mm": 2.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "82",
+            "x_mm": 3.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "81",
+            "x_mm": 3.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "80",
+            "x_mm": 4.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "79",
+            "x_mm": 4.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "78",
+            "x_mm": 5.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "77",
+            "x_mm": 5.5,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "76",
+            "x_mm": 6.0,
+            "y_mm": 7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "75",
+            "x_mm": 7.75,
+            "y_mm": 6.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "74",
+            "x_mm": 7.75,
+            "y_mm": 5.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "73",
+            "x_mm": 7.75,
+            "y_mm": 5.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "72",
+            "x_mm": 7.75,
+            "y_mm": 4.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "71",
+            "x_mm": 7.75,
+            "y_mm": 4.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "70",
+            "x_mm": 7.75,
+            "y_mm": 3.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "69",
+            "x_mm": 7.75,
+            "y_mm": 3.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "68",
+            "x_mm": 7.75,
+            "y_mm": 2.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "67",
+            "x_mm": 7.75,
+            "y_mm": 2.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "66",
+            "x_mm": 7.75,
+            "y_mm": 1.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "65",
+            "x_mm": 7.75,
+            "y_mm": 1.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "64",
+            "x_mm": 7.75,
+            "y_mm": 0.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "63",
+            "x_mm": 7.75,
+            "y_mm": 0.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "62",
+            "x_mm": 7.75,
+            "y_mm": -0.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "61",
+            "x_mm": 7.75,
+            "y_mm": -1.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "60",
+            "x_mm": 7.75,
+            "y_mm": -1.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "59",
+            "x_mm": 7.75,
+            "y_mm": -2.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "58",
+            "x_mm": 7.75,
+            "y_mm": -2.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "57",
+            "x_mm": 7.75,
+            "y_mm": -3.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "56",
+            "x_mm": 7.75,
+            "y_mm": -3.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "55",
+            "x_mm": 7.75,
+            "y_mm": -4.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "54",
+            "x_mm": 7.75,
+            "y_mm": -4.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "53",
+            "x_mm": 7.75,
+            "y_mm": -5.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "52",
+            "x_mm": 7.75,
+            "y_mm": -5.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "51",
+            "x_mm": 7.75,
+            "y_mm": -6.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "50",
+            "x_mm": 6.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "49",
+            "x_mm": 5.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "48",
+            "x_mm": 5.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "47",
+            "x_mm": 4.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "46",
+            "x_mm": 4.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "45",
+            "x_mm": 3.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "44",
+            "x_mm": 3.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "43",
+            "x_mm": 2.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "42",
+            "x_mm": 2.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "41",
+            "x_mm": 1.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "40",
+            "x_mm": 1.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "39",
+            "x_mm": 0.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "38",
+            "x_mm": 0.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "37",
+            "x_mm": -0.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "36",
+            "x_mm": -1.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "35",
+            "x_mm": -1.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "34",
+            "x_mm": -2.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "33",
+            "x_mm": -2.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "32",
+            "x_mm": -3.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "31",
+            "x_mm": -3.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "30",
+            "x_mm": -4.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "29",
+            "x_mm": -4.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "28",
+            "x_mm": -5.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "27",
+            "x_mm": -5.5,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "26",
+            "x_mm": -6.0,
+            "y_mm": -7.75,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "25",
+            "x_mm": -7.75,
+            "y_mm": -6.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "24",
+            "x_mm": -7.75,
+            "y_mm": -5.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "23",
+            "x_mm": -7.75,
+            "y_mm": -5.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "22",
+            "x_mm": -7.75,
+            "y_mm": -4.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "21",
+            "x_mm": -7.75,
+            "y_mm": -4.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "20",
+            "x_mm": -7.75,
+            "y_mm": -3.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "19",
+            "x_mm": -7.75,
+            "y_mm": -3.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "18",
+            "x_mm": -7.75,
+            "y_mm": -2.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "17",
+            "x_mm": -7.75,
+            "y_mm": -2.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": -7.75,
+            "y_mm": -1.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": -7.75,
+            "y_mm": -1.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": -7.75,
+            "y_mm": -0.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": -7.75,
+            "y_mm": 0.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": -7.75,
+            "y_mm": 0.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": -7.75,
+            "y_mm": 1.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": -7.75,
+            "y_mm": 1.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": -7.75,
+            "y_mm": 2.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": -7.75,
+            "y_mm": 2.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": -7.75,
+            "y_mm": 3.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -7.75,
+            "y_mm": 3.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -7.75,
+            "y_mm": 4.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -7.75,
+            "y_mm": 4.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -7.75,
+            "y_mm": 5.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -7.75,
+            "y_mm": 5.5,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -7.75,
+            "y_mm": 6.0,
+            "w_mm": 1.1938,
+            "h_mm": 0.3048,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "MF05A_N": {
+        "source": "PcbLib",
+        "pcblib_name": "MF05A_N",
+        "normalized_name": "mf05an",
+        "pad_count": 5,
+        "signal_pad_count": 5,
+        "thermal_via_count": 0,
+        "net_connected_pins": 5,
+        "pin1_local_mm": [
+          -1.2,
+          0.95
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            1.8,
+            3.1
+          ],
+          "silk": [
+            0.5,
+            3.1
+          ],
+          "pad_bbox": [
+            3.05,
+            3.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -1.2,
+            "y_mm": 0.95,
+            "w_mm": 0.65,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -1.2,
+            "y_mm": 0.0,
+            "w_mm": 0.65,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -1.2,
+            "y_mm": -0.95,
+            "w_mm": 0.65,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 1.2,
+            "y_mm": -0.95,
+            "w_mm": 0.65,
+            "h_mm": 1.1,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 1.2,
+            "y_mm": 0.95,
+            "w_mm": 0.65,
+            "h_mm": 1.1,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "MXA14A": {
+        "source": "PcbLib",
+        "pcblib_name": "MXA14A",
+        "normalized_name": "mxa14a",
+        "pad_count": 15,
+        "signal_pad_count": 15,
+        "thermal_via_count": 0,
+        "net_connected_pins": 14,
+        "pin1_local_mm": [
+          -2.8448,
+          1.95
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            6.401,
+            5.105
+          ],
+          "silk": [
+            4.496,
+            5.105
+          ],
+          "pad_bbox": [
+            7.112,
+            4.256
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.8448,
+            "y_mm": 1.95,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.8448,
+            "y_mm": 1.3,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.8448,
+            "y_mm": 0.65,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.8448,
+            "y_mm": 0.0,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -2.8448,
+            "y_mm": -0.65,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -2.8448,
+            "y_mm": -1.3,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": -2.8448,
+            "y_mm": -1.95,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 2.8448,
+            "y_mm": -1.95,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 2.8448,
+            "y_mm": -1.3,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 2.8448,
+            "y_mm": -0.65,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 2.8448,
+            "y_mm": 0.0,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 2.8448,
+            "y_mm": 0.65,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": 2.8448,
+            "y_mm": 1.3,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 2.8448,
+            "y_mm": 1.95,
+            "w_mm": 1.4224,
+            "h_mm": 0.3556,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 2.9972,
+            "h_mm": 3.0988,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "NRS5040": {
+        "source": "PcbLib",
+        "pcblib_name": "NRS5040",
+        "normalized_name": "nrs5040",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.8,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.096,
+            5.08
+          ],
+          "pad_bbox": [
+            5.1,
+            4.0
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -1.8,
+            "y_mm": 0.0,
+            "w_mm": 1.5,
+            "h_mm": 4.0,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 1.8,
+            "y_mm": 0.0,
+            "w_mm": 1.5,
+            "h_mm": 4.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "PHB_2.0_2X7": {
+        "source": "PcbLib",
+        "pcblib_name": "PHB_2.0_2X7",
+        "normalized_name": "phb2.02x7",
+        "pad_count": 14,
+        "signal_pad_count": 14,
+        "thermal_via_count": 0,
+        "net_connected_pins": 14,
+        "pin1_local_mm": [
+          -6.0,
+          1.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            16.0,
+            8.5
+          ],
+          "pad_bbox": [
+            13.1,
+            3.5
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "11",
+            "x_mm": 4.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "12",
+            "x_mm": 4.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "4",
+            "x_mm": -4.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "3",
+            "x_mm": -4.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "7",
+            "x_mm": 0.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "8",
+            "x_mm": 0.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "9",
+            "x_mm": 2.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "10",
+            "x_mm": 2.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "5",
+            "x_mm": -2.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "6",
+            "x_mm": -2.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": -6.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": -6.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "13",
+            "x_mm": 6.0,
+            "y_mm": 1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          },
+          {
+            "number": "14",
+            "x_mm": 6.0,
+            "y_mm": -1.0,
+            "w_mm": 1.1,
+            "h_mm": 1.5,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "R1206": {
+        "source": "PcbLib",
+        "pcblib_name": "R1206",
+        "normalized_name": "r1206",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.7145,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.359,
+            1.93
+          ],
+          "pad_bbox": [
+            4.953,
+            1.524
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_footprint_origin",
+        "origin_evidence": "真实图 A/B 焊盘中心评分 A 胜：D0603 11/11、C1206 2/2、R1206 2/2；PnP 点贴近首焊盘/封装原点，必须按 R(rotation)·pad_center 补偿到阵列中心。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 3.429,
+            "y_mm": 0.0,
+            "w_mm": 1.524,
+            "h_mm": 1.524,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.7145,
+          0.0
+        ]
+      },
+      "SMA": {
+        "source": "PcbLib",
+        "pcblib_name": "SMA",
+        "normalized_name": "sma",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -2.05,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            7.6,
+            2.6
+          ],
+          "pad_bbox": [
+            6.5,
+            1.8
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.05,
+            "y_mm": 0.0,
+            "w_mm": 2.4,
+            "h_mm": 1.8,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 2.05,
+            "y_mm": 0.0,
+            "w_mm": 2.4,
+            "h_mm": 1.8,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SMB_V-RJ45": {
+        "source": "PcbLib",
+        "pcblib_name": "SMB_V-RJ45",
+        "normalized_name": "smbvrj45",
+        "pad_count": 5,
+        "signal_pad_count": 5,
+        "thermal_via_count": 0,
+        "net_connected_pins": 5,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            6.3,
+            6.3
+          ],
+          "pad_bbox": [
+            7.5,
+            7.5
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": -2.5,
+            "y_mm": 2.5,
+            "w_mm": 2.5,
+            "h_mm": 2.5,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": 2.5,
+            "y_mm": 2.5,
+            "w_mm": 2.5,
+            "h_mm": 2.5,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": 2.5,
+            "y_mm": -2.5,
+            "w_mm": 2.5,
+            "h_mm": 2.5,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": -2.5,
+            "y_mm": -2.5,
+            "w_mm": 2.5,
+            "h_mm": 2.5,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 2.5,
+            "h_mm": 2.5,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SO-16_M": {
+        "source": "PcbLib",
+        "pcblib_name": "SO-16_M",
+        "normalized_name": "so16m",
+        "pad_count": 16,
+        "signal_pad_count": 16,
+        "thermal_via_count": 0,
+        "net_connected_pins": 16,
+        "pin1_local_mm": [
+          -2.45,
+          4.445
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            4.0,
+            10.0
+          ],
+          "silk": [
+            1.6,
+            10.0
+          ],
+          "pad_bbox": [
+            5.6,
+            11.39
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.45,
+            "y_mm": 4.445,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.45,
+            "y_mm": 3.175,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.45,
+            "y_mm": 1.905,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.45,
+            "y_mm": 0.635,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -2.45,
+            "y_mm": -0.635,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -2.45,
+            "y_mm": -1.905,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": -2.45,
+            "y_mm": -3.175,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": -2.45,
+            "y_mm": -4.445,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": 2.45,
+            "y_mm": 4.445,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 2.45,
+            "y_mm": 3.175,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 2.45,
+            "y_mm": 1.905,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": 2.45,
+            "y_mm": 0.635,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 2.45,
+            "y_mm": -0.635,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 2.45,
+            "y_mm": -1.905,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 2.45,
+            "y_mm": -3.175,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 2.45,
+            "y_mm": -4.445,
+            "w_mm": 0.7,
+            "h_mm": 2.5,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SO-8C_N": {
+        "source": "PcbLib",
+        "pcblib_name": "SO-8C_N",
+        "normalized_name": "so8cn",
+        "pad_count": 8,
+        "signal_pad_count": 8,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -2.4,
+          1.905
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.9,
+            4.9
+          ],
+          "silk": [
+            1.8,
+            5.0
+          ],
+          "pad_bbox": [
+            5.4,
+            6.01
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": 2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SO-8_N": {
+        "source": "PcbLib",
+        "pcblib_name": "SO-8_N",
+        "normalized_name": "so8n",
+        "pad_count": 8,
+        "signal_pad_count": 8,
+        "thermal_via_count": 0,
+        "net_connected_pins": 8,
+        "pin1_local_mm": [
+          -2.4,
+          1.905
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.9,
+            4.9
+          ],
+          "silk": [
+            1.8,
+            5.0
+          ],
+          "pad_bbox": [
+            5.4,
+            6.01
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": 2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SO8_N": {
+        "source": "PcbLib",
+        "pcblib_name": "SO8_N",
+        "normalized_name": "so8n",
+        "pad_count": 8,
+        "signal_pad_count": 8,
+        "thermal_via_count": 0,
+        "net_connected_pins": 5,
+        "pin1_local_mm": [
+          -2.4,
+          1.905
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            4.0,
+            5.0
+          ],
+          "silk": [
+            1.8,
+            5.0
+          ],
+          "pad_bbox": [
+            5.4,
+            6.01
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "5",
+            "x_mm": 2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": 2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -2.4,
+            "y_mm": -1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.4,
+            "y_mm": -0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.4,
+            "y_mm": 0.635,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -2.4,
+            "y_mm": 1.905,
+            "w_mm": 0.6,
+            "h_mm": 2.2,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SOD-123FL": {
+        "source": "PcbLib",
+        "pcblib_name": "SOD-123FL",
+        "normalized_name": "sod123fl",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          -1.475,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            3.38,
+            1.8
+          ],
+          "pad_bbox": [
+            4.2,
+            1.22
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "2",
+            "x_mm": 1.475,
+            "y_mm": 0.0,
+            "w_mm": 1.25,
+            "h_mm": 1.22,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -1.475,
+            "y_mm": 0.0,
+            "w_mm": 1.25,
+            "h_mm": 1.22,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SOP 4": {
+        "source": "PcbLib",
+        "pcblib_name": "SOP 4",
+        "normalized_name": "sop4",
+        "pad_count": 4,
+        "signal_pad_count": 4,
+        "thermal_via_count": 0,
+        "net_connected_pins": 4,
+        "pin1_local_mm": [
+          1.27,
+          -0.762
+        ],
+        "pad_center_mm": [
+          2.54,
+          3.175
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.08,
+            6.35
+          ],
+          "pad_bbox": [
+            3.54,
+            9.874
+          ]
+        },
+        "selected_body_mm": [
+          5.08,
+          6.35
+        ],
+        "body_source": "silk",
+        "apply_body": true,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 1.27,
+            "y_mm": -0.762,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 3.81,
+            "y_mm": -0.762,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 1.27,
+            "y_mm": 7.112,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 3.81,
+            "y_mm": 7.112,
+            "w_mm": 1.0,
+            "h_mm": 2.0,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          2.54,
+          3.175
+        ]
+      },
+      "SOP 6": {
+        "source": "PcbLib",
+        "pcblib_name": "SOP 6",
+        "normalized_name": "sop6",
+        "pad_count": 6,
+        "signal_pad_count": 6,
+        "thermal_via_count": 0,
+        "net_connected_pins": 5,
+        "pin1_local_mm": [
+          -2.54,
+          -4.15
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            8.8,
+            6.4
+          ],
+          "pad_bbox": [
+            6.58,
+            10.8
+          ]
+        },
+        "selected_body_mm": [
+          8.8,
+          6.4
+        ],
+        "body_source": "silk",
+        "apply_body": true,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "6",
+            "x_mm": -2.54,
+            "y_mm": 4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": 0.0,
+            "y_mm": 4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 2.54,
+            "y_mm": 4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 2.54,
+            "y_mm": -4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": -4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -2.54,
+            "y_mm": -4.15,
+            "w_mm": 1.5,
+            "h_mm": 2.5,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "SOT-23": {
+        "source": "PcbLib",
+        "pcblib_name": "SOT-23",
+        "normalized_name": "sot23",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -0.95,
+          -1.175
+        ],
+        "pad_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            2.6,
+            1.475
+          ],
+          "pad_bbox": [
+            2.8,
+            3.3
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "3",
+            "x_mm": 0.0,
+            "y_mm": 1.175,
+            "w_mm": 0.9,
+            "h_mm": 0.95,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 0.95,
+            "y_mm": -1.175,
+            "w_mm": 0.9,
+            "h_mm": 0.95001,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -0.95,
+            "y_mm": -1.175,
+            "w_mm": 0.9,
+            "h_mm": 0.95,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          -0.0
+        ]
+      },
+      "SOT223_M": {
+        "source": "PcbLib",
+        "pcblib_name": "SOT223_M",
+        "normalized_name": "sot223m",
+        "pad_count": 4,
+        "signal_pad_count": 4,
+        "thermal_via_count": 0,
+        "net_connected_pins": 4,
+        "pin1_local_mm": [
+          -2.95,
+          2.3
+        ],
+        "pad_center_mm": [
+          0.575,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            3.7,
+            6.7
+          ],
+          "silk": [
+            2.6,
+            6.7
+          ],
+          "pad_bbox": [
+            8.05,
+            7.3
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": -2.95,
+            "y_mm": 2.3,
+            "w_mm": 1.0,
+            "h_mm": 2.7,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.95,
+            "y_mm": 0.0,
+            "w_mm": 1.0,
+            "h_mm": 2.7,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.95,
+            "y_mm": -2.3,
+            "w_mm": 1.0,
+            "h_mm": 2.7,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 2.95,
+            "y_mm": 0.0,
+            "w_mm": 3.3,
+            "h_mm": 2.7,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.575,
+          0.0
+        ]
+      },
+      "TO252-3L": {
+        "source": "PcbLib",
+        "pcblib_name": "TO252-3L",
+        "normalized_name": "to2523l",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          -4.3,
+          2.28
+        ],
+        "pad_center_mm": [
+          0.2125,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "courtyard": [
+            6.2,
+            6.7
+          ],
+          "silk": [
+            0.65,
+            6.7
+          ],
+          "pad_bbox": [
+            9.925,
+            6.6
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "4",
+            "x_mm": 1.8,
+            "y_mm": 0.0,
+            "w_mm": 6.75,
+            "h_mm": 6.6,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -4.3,
+            "y_mm": -2.28,
+            "w_mm": 0.9,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -4.3,
+            "y_mm": 2.28,
+            "w_mm": 0.9,
+            "h_mm": 1.6,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.2125,
+          0.0
+        ]
+      },
+      "TQFN-32": {
+        "source": "PcbLib",
+        "pcblib_name": "TQFN-32",
+        "normalized_name": "tqfn32",
+        "pad_count": 58,
+        "signal_pad_count": 32,
+        "thermal_via_count": 25,
+        "net_connected_pins": 53,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          -2.5,
+          1.75
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            5.0,
+            5.0
+          ],
+          "pad_bbox": [
+            5.3,
+            5.3
+          ]
+        },
+        "selected_body_mm": [
+          5.0,
+          5.0
+        ],
+        "body_source": "silk",
+        "apply_body": true,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "5",
+            "x_mm": 0.0,
+            "y_mm": 2.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": -3.25,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "21",
+            "x_mm": -5.0,
+            "y_mm": 1.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": -0.75,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "26",
+            "x_mm": -3.75,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": -1.25,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "24",
+            "x_mm": -5.0,
+            "y_mm": 0.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 0.0,
+            "y_mm": 3.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": 0.0,
+            "y_mm": 2.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 0.0,
+            "y_mm": 3.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": 0.0,
+            "y_mm": 1.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "25",
+            "x_mm": -4.25,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": 0.0,
+            "y_mm": 0.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "30",
+            "x_mm": -1.75,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "29",
+            "x_mm": -2.25,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "22",
+            "x_mm": -5.0,
+            "y_mm": 1.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "13",
+            "x_mm": -2.75,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "32",
+            "x_mm": -0.75,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "27",
+            "x_mm": -3.25,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": 0.0,
+            "y_mm": 1.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "28",
+            "x_mm": -2.75,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "23",
+            "x_mm": -5.0,
+            "y_mm": 0.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "20",
+            "x_mm": -5.0,
+            "y_mm": 2.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "31",
+            "x_mm": -1.25,
+            "y_mm": -0.75,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "18",
+            "x_mm": -5.0,
+            "y_mm": 3.0,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": -3.75,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": -1.75,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "19",
+            "x_mm": -5.0,
+            "y_mm": 2.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "17",
+            "x_mm": -5.0,
+            "y_mm": 3.5,
+            "w_mm": 0.3,
+            "h_mm": 1.0,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": -4.25,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": -2.25,
+            "y_mm": 4.25,
+            "w_mm": 1.0,
+            "h_mm": 0.3,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          -2.5,
+          1.75
+        ]
+      },
+      "TSSOP24": {
+        "source": "PcbLib",
+        "pcblib_name": "TSSOP24",
+        "normalized_name": "tssop24",
+        "pad_count": 24,
+        "signal_pad_count": 24,
+        "thermal_via_count": 0,
+        "net_connected_pins": 23,
+        "pin1_local_mm": [
+          -3.575,
+          -2.8
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            8.0,
+            3.2
+          ],
+          "pad_bbox": [
+            7.45,
+            7.2
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "13",
+            "x_mm": 3.575,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "14",
+            "x_mm": 2.925,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "15",
+            "x_mm": 2.275,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "16",
+            "x_mm": 1.625,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "17",
+            "x_mm": 0.975,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "18",
+            "x_mm": 0.325,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "19",
+            "x_mm": -0.325,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "20",
+            "x_mm": -0.975,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "21",
+            "x_mm": -1.625,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "22",
+            "x_mm": -2.275,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "23",
+            "x_mm": -2.925,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "24",
+            "x_mm": -3.575,
+            "y_mm": 2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "12",
+            "x_mm": 3.575,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "11",
+            "x_mm": 2.925,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "10",
+            "x_mm": 2.275,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "9",
+            "x_mm": 1.625,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "8",
+            "x_mm": 0.975,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "7",
+            "x_mm": 0.325,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "6",
+            "x_mm": -0.325,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "5",
+            "x_mm": -0.975,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "4",
+            "x_mm": -1.625,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "3",
+            "x_mm": -2.275,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "2",
+            "x_mm": -2.925,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          },
+          {
+            "number": "1",
+            "x_mm": -3.575,
+            "y_mm": -2.8,
+            "w_mm": 0.3,
+            "h_mm": 1.6,
+            "layer": 1
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "XH-2": {
+        "source": "PcbLib",
+        "pcblib_name": "XH-2",
+        "normalized_name": "xh2",
+        "pad_count": 2,
+        "signal_pad_count": 2,
+        "thermal_via_count": 0,
+        "net_connected_pins": 2,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          1.27,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            7.366,
+            6.096
+          ],
+          "pad_bbox": [
+            4.14,
+            1.6
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": 2.54,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          1.27,
+          0.0
+        ]
+      },
+      "XH-3": {
+        "source": "PcbLib",
+        "pcblib_name": "XH-3",
+        "normalized_name": "xh3",
+        "pad_count": 3,
+        "signal_pad_count": 3,
+        "thermal_via_count": 0,
+        "net_connected_pins": 3,
+        "pin1_local_mm": [
+          0.0,
+          0.0
+        ],
+        "pad_center_mm": [
+          2.54,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            10.033,
+            6.096
+          ],
+          "pad_bbox": [
+            6.68,
+            1.6
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "pnp_is_pad_center",
+        "origin_evidence": "真实图 A/B overlay 与边缘证据支持 PnP 已是焊盘阵列中心；不做 pad_center 补偿，避免把 U26/U52/XH 等推偏。",
+        "signal_pads": [
+          {
+            "number": "1",
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": 2.54,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "3",
+            "x_mm": 5.08,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          2.54,
+          0.0
+        ]
+      },
+      "XH-4": {
+        "source": "PcbLib",
+        "pcblib_name": "XH-4",
+        "normalized_name": "xh4",
+        "pad_count": 4,
+        "signal_pad_count": 4,
+        "thermal_via_count": 0,
+        "net_connected_pins": 4,
+        "pin1_local_mm": [
+          -3.81,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            13.0,
+            6.096
+          ],
+          "pad_bbox": [
+            9.22,
+            1.6
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "4",
+            "x_mm": 3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "3",
+            "x_mm": 1.27,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": -1.27,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": -3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "XH-6": {
+        "source": "PcbLib",
+        "pcblib_name": "XH-6",
+        "normalized_name": "xh6",
+        "pad_count": 6,
+        "signal_pad_count": 6,
+        "thermal_via_count": 0,
+        "net_connected_pins": 6,
+        "pin1_local_mm": [
+          -6.35,
+          0.0
+        ],
+        "pad_center_mm": [
+          0.0,
+          0.0
+        ],
+        "body_candidates_mm": {
+          "silk": [
+            17.526,
+            6.096
+          ],
+          "pad_bbox": [
+            14.3,
+            1.6
+          ]
+        },
+        "selected_body_mm": null,
+        "body_source": "",
+        "apply_body": false,
+        "origin_semantics": "unknown",
+        "origin_evidence": "未做图像判决或样本不足；保持 PnP 原值，仅记录 pad_center 旁证，不启用补偿。",
+        "signal_pads": [
+          {
+            "number": "6",
+            "x_mm": 6.35,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "1",
+            "x_mm": -6.35,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "2",
+            "x_mm": -3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "3",
+            "x_mm": -1.27,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "4",
+            "x_mm": 1.27,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          },
+          {
+            "number": "5",
+            "x_mm": 3.81,
+            "y_mm": 0.0,
+            "w_mm": 1.6,
+            "h_mm": 1.6,
+            "layer": 74
+          }
+        ],
+        "signal_pad_center_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pad_truth_version": "pad-truth-0.1.0",
+    "pad_truth_source_sha256": "0a27ed69b87c7114af766399c9292cdadaafd5e12e71065e4ef6172e6b88bbd7",
+    "pad_truth_note": "P1 焊盘相对位移判据用：signal_pads 由 .PcbLib 全量解析结果经 FootprintGeometry.signal_pads() 重建，已剔除散热过孔与中心裸露焊盘；坐标是 Altium 库局部 mm（Y 向上，原点=封装原点），绝不使用 .Net 已连接引脚数过滤物理 pad。"
+  }
+}

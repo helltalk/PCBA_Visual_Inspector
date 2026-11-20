@@ -1,0 +1,1328 @@
+{
+  "format": "PVI_V051_ACCEPTANCE",
+  "version": "v3b11-candidate",
+  "generated_at": "2026-11-11 10:16:26",
+  "elapsed_sec": 15.92,
+  "all_ok": true,
+  "rules_version": "rules-0.5.1",
+  "config_versions": {
+    "footprints": "footprints-0.3.0",
+    "pad_truth": "pad-truth-0.1.0",
+    "pcblib_truth": "pcblib-truth-0.1.0",
+    "scope_preset": "recommended"
+  },
+  "source_images": {
+    "golden": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\projects\\OTM500\\reference\\top_backlight.bmp",
+    "golden_sha256": "e402c97ce49f708f1f5fa4520f6a1c9e7d973642cda8eda621164ebae4ad3549",
+    "current": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\tmp\\_aligned_probe.npy",
+    "current_sha256": "8cd5069da42fa6a2cb69b7dd50b0e84ea9520e9fa39f3a93d662238762bf9f6f",
+    "note": "golden=0010 彩色表面光；current=0016 已配准表面光"
+  },
+  "checks": [
+    {
+      "name": "规则版本与修复开关",
+      "ok": true,
+      "detail": "rules-0.5.1；置信度回退 + 保护带闸门 enabled"
+    },
+    {
+      "name": "OTM500 推荐档案口径",
+      "ok": true,
+      "detail": "电阻(R)→缺件；电容(C)→缺件"
+    },
+    {
+      "name": "CAD 真值与 P1 配置",
+      "ok": true,
+      "detail": "footprints-0.3.0 / pad-truth-0.1.0 / pcblib-truth-0.1.0 / 54 封装 / P1 enabled"
+    },
+    {
+      "name": "推荐口径 440 项判定分布",
+      "ok": true,
+      "detail": "PASS 438 / FAIL 0 / REVIEW 2 / SKIP 0，复核 ['D19', 'P7']"
+    },
+    {
+      "name": "推荐口径限项与策略生效",
+      "ok": true,
+      "detail": "限项 314 项，置信度回退 5 项，保护带闸门复判 2 项"
+    },
+    {
+      "name": "U2/U26~U29 灰度总闸误杀已修复",
+      "ok": true,
+      "detail": "五颗 IC 均 PASS，保留灰度原值并以焊盘梯度置信度满足总闸"
+    },
+    {
+      "name": "D19/P7 真异常/弱证据仍保留人工复核",
+      "ok": true,
+      "detail": "D19=疑似极性反向（证据不足）；P7=标定/ROI异常"
+    },
+    {
+      "name": "推荐口径报表 29 列审计与文件完整性",
+      "ok": true,
+      "detail": "CSV/XLSX=29/29 列，5 类交付物齐全，JSON/Excel/PDF/CSV/标注图均非空"
+    },
+    {
+      "name": "合成缺件板未被置信度回退放行",
+      "ok": true,
+      "detail": "抹除 ['U2', 'U26', 'U46', 'U52'] 后全部 FAIL/漏件，且不触发 pad_conf_override"
+    },
+    {
+      "name": "缺件安全报表 29 列审计与文件完整性",
+      "ok": true,
+      "detail": "CSV/XLSX=29/29 列，5 类交付物齐全，JSON/Excel/PDF/CSV/标注图均非空"
+    },
+    {
+      "name": "P1 开/关 440 项回归",
+      "ok": true,
+      "detail": "开 419/0/21/0；关 413/1/26/0"
+    },
+    {
+      "name": "关键 IC 在 P1 开关下证据一致",
+      "ok": true,
+      "detail": "P1 on 五颗 PASS；P1 off 回到灰度总闸 REVIEW，证明修复由 P1 证据驱动"
+    },
+    {
+      "name": "P1 回放证据文件完整",
+      "ok": true,
+      "detail": "开/关 JSON + 关键位号对照 + U46/U26/U52 证据图"
+    }
+  ],
+  "recommended": {
+    "summary": {
+      "measurement_uncertainty_mm": 0.2109,
+      "effective_tol_floor_mm": 0.2109,
+      "offset_outlier_floor_mm": 0.4597,
+      "offset_scatter_p99_mm": 0.4179,
+      "weak_baseline_count": 13,
+      "cad_truth_guard_hits": 1,
+      "pad_reference_enabled": true,
+      "pad_reference_measured": 363,
+      "pad_reference_authoritative": 48,
+      "pad_reference_unavailable": 77,
+      "pad_reference_resolved_offsets": 2,
+      "pad_reference_guard_resolved": 0,
+      "confidence_gate_overridden": 5,
+      "confidence_gate_enabled": true,
+      "protection_band_gate_enabled": true,
+      "protection_band_resolved": 2,
+      "pad_relative_mm_max": 0.1434,
+      "total": 440,
+      "PASS": 438,
+      "FAIL": 0,
+      "REVIEW": 2,
+      "SKIP": 0,
+      "fail_rate": 0.0,
+      "offset_mm_max": 0.9318,
+      "calibration_verified": true,
+      "alignment": "skipped",
+      "alignment_score": 1.0,
+      "consistency": {
+        "status": "OK",
+        "level1_px_per_mm": [
+          17.069,
+          17.0632
+        ],
+        "level2_px_per_mm": [
+          17.069,
+          17.0632
+        ],
+        "diff_percent": [
+          0.0,
+          0.0
+        ],
+        "warn_percent": 5.0,
+        "advice": "两级一致"
+      },
+      "defects": [],
+      "reviews": [
+        "D19",
+        "P7"
+      ],
+      "inspection_scope": "电阻(R)→缺件；电容(C)→缺件",
+      "scope_groups": [
+        {
+          "name": "IC / 集成电路",
+          "prefixes": "U",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "电阻",
+          "prefixes": "R",
+          "checks": [
+            "missing"
+          ],
+          "checks_cn": "缺件"
+        },
+        {
+          "name": "电容",
+          "prefixes": "C",
+          "checks": [
+            "missing"
+          ],
+          "checks_cn": "缺件"
+        },
+        {
+          "name": "电感",
+          "prefixes": "L",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "二极管 / 分立半导体",
+          "prefixes": "D/Q",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "连接器",
+          "prefixes": "P/J/CN",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "晶振 / 其他",
+          "prefixes": "Y/Z/F",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        }
+      ],
+      "scope_limited_items": 314,
+      "polarity_policy": "fail",
+      "polarity_auto_reject": 0,
+      "polarity_review_weak_evidence": 1,
+      "polarity_polar_items": 140,
+      "polarity_override_scope": false
+    },
+    "reviews": [
+      "D19",
+      "P7"
+    ],
+    "defects": [],
+    "key_items": {
+      "U2": {
+        "verdict": "PASS",
+        "defect_type": "",
+        "reason": "偏移 0.025mm，本体相对焊盘偏移：本体表观 0.026mm，焊盘同移 (+0.9,-0.2)px，焊盘 NCC 0.78/100脚 ≤ 0.211mm（规格 0.100mm / 能力阈值 U=0.211mm）；NCC 0.37；本体占比 0.44",
+        "dist_mm": 0.0264,
+        "pad_relative_dist_mm": 0.0253,
+        "confidence": 0.777,
+        "gray_confidence": 0.374,
+        "confidence_source": "pad_gradient",
+        "pad_conf_override": true,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.7775,
+        "pad_shift_pads": "100/100",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U26": {
+        "verdict": "PASS",
+        "defect_type": "",
+        "reason": "偏移 0.011mm，本体相对焊盘偏移：本体表观 0.034mm，焊盘同移 (+0.4,+0.1)px，焊盘 NCC 0.88/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.43；本体占比 0.61",
+        "dist_mm": 0.0339,
+        "pad_relative_dist_mm": 0.0115,
+        "confidence": 0.88,
+        "gray_confidence": 0.425,
+        "confidence_source": "pad_gradient",
+        "pad_conf_override": true,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.8801,
+        "pad_shift_pads": "32/32",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U27": {
+        "verdict": "PASS",
+        "defect_type": "",
+        "reason": "偏移 0.020mm，本体相对焊盘偏移：本体表观 0.020mm，焊盘同移 (+0.2,-0.0)px，焊盘 NCC 0.88/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.40；本体占比 0.55",
+        "dist_mm": 0.0201,
+        "pad_relative_dist_mm": 0.0197,
+        "confidence": 0.881,
+        "gray_confidence": 0.402,
+        "confidence_source": "pad_gradient",
+        "pad_conf_override": true,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.8813,
+        "pad_shift_pads": "32/32",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U28": {
+        "verdict": "PASS",
+        "defect_type": "",
+        "reason": "偏移 0.039mm，本体相对焊盘偏移：本体表观 0.064mm，焊盘同移 (+0.5,-0.3)px，焊盘 NCC 0.85/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.38；本体占比 0.51",
+        "dist_mm": 0.0641,
+        "pad_relative_dist_mm": 0.0392,
+        "confidence": 0.846,
+        "gray_confidence": 0.383,
+        "confidence_source": "pad_gradient",
+        "pad_conf_override": true,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.8456,
+        "pad_shift_pads": "32/32",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U29": {
+        "verdict": "PASS",
+        "defect_type": "",
+        "reason": "偏移 0.042mm，本体相对焊盘偏移：本体表观 0.021mm，焊盘同移 (+0.7,-0.7)px，焊盘 NCC 0.85/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.35；本体占比 0.59",
+        "dist_mm": 0.021,
+        "pad_relative_dist_mm": 0.0415,
+        "confidence": 0.849,
+        "gray_confidence": 0.354,
+        "confidence_source": "pad_gradient",
+        "pad_conf_override": true,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.8487,
+        "pad_shift_pads": "32/32",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "D19": {
+        "verdict": "REVIEW",
+        "defect_type": "疑似极性反向（证据不足）",
+        "reason": "元件在位但方向不一致：上下镜像 变体 NCC 0.67 明显优于 0° 的 0.53（+0.14）；在位证据 orientation_invariant_ncc，不判漏件、不给位置偏移数值；方向证据未同时满足自动判退护栏，为避免误判退转人工复核",
+        "dist_mm": 0.3093,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 0.531,
+        "gray_confidence": 0.531,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.0,
+        "pad_shift_pads": "1/2",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "二极管 / 分立半导体",
+        "polarity": "有极性/方向性"
+      },
+      "P7": {
+        "verdict": "REVIEW",
+        "defect_type": "标定/ROI异常",
+        "reason": "偏移 0.932mm > 0.253mm（规格 0.200mm / 能力阈值 U=0.211mm）；检测中心与 CAD 真值偏差 15.9px（> 12.0px），优先判为标定/ROI异常；冻结 CAD ROI，不据此判元件缺陷，转人工复核",
+        "dist_mm": 0.9318,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 0.733,
+        "gray_confidence": 0.733,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": true,
+        "pad_shift_ncc": 0.0,
+        "pad_shift_pads": "0/0",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "连接器",
+        "polarity": "有极性/方向性"
+      }
+    },
+    "files": {
+      "json": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\推荐口径\\推荐口径_OTM500_V051_inspection_result.json",
+      "csv": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\推荐口径\\推荐口径_OTM500_V051_检验结果.csv",
+      "xlsx": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\推荐口径\\推荐口径_OTM500_V051_检验报告.xlsx",
+      "pdf": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\推荐口径\\推荐口径_OTM500_V051_检验报告.pdf",
+      "annotated": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\推荐口径\\推荐口径_OTM500_V051_缺陷标注图.png"
+    }
+  },
+  "missing_safety": {
+    "summary": {
+      "measurement_uncertainty_mm": 0.2109,
+      "effective_tol_floor_mm": 0.2109,
+      "offset_outlier_floor_mm": 0.4723,
+      "offset_scatter_p99_mm": 0.4293,
+      "weak_baseline_count": 13,
+      "cad_truth_guard_hits": 1,
+      "pad_reference_enabled": true,
+      "pad_reference_measured": 359,
+      "pad_reference_authoritative": 46,
+      "pad_reference_unavailable": 81,
+      "pad_reference_resolved_offsets": 1,
+      "pad_reference_guard_resolved": 0,
+      "confidence_gate_overridden": 3,
+      "confidence_gate_enabled": true,
+      "protection_band_gate_enabled": true,
+      "protection_band_resolved": 2,
+      "pad_relative_mm_max": 0.1201,
+      "total": 440,
+      "PASS": 434,
+      "FAIL": 4,
+      "REVIEW": 2,
+      "SKIP": 0,
+      "fail_rate": 0.0091,
+      "offset_mm_max": 0.9318,
+      "calibration_verified": true,
+      "alignment": "skipped",
+      "alignment_score": 1.0,
+      "consistency": {
+        "status": "OK",
+        "level1_px_per_mm": [
+          17.069,
+          17.0632
+        ],
+        "level2_px_per_mm": [
+          17.069,
+          17.0632
+        ],
+        "diff_percent": [
+          0.0,
+          0.0
+        ],
+        "warn_percent": 5.0,
+        "advice": "两级一致"
+      },
+      "defects": [
+        "U2",
+        "U26",
+        "U46",
+        "U52"
+      ],
+      "reviews": [
+        "D19",
+        "P7"
+      ],
+      "inspection_scope": "电阻(R)→缺件；电容(C)→缺件",
+      "scope_groups": [
+        {
+          "name": "IC / 集成电路",
+          "prefixes": "U",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "电阻",
+          "prefixes": "R",
+          "checks": [
+            "missing"
+          ],
+          "checks_cn": "缺件"
+        },
+        {
+          "name": "电容",
+          "prefixes": "C",
+          "checks": [
+            "missing"
+          ],
+          "checks_cn": "缺件"
+        },
+        {
+          "name": "电感",
+          "prefixes": "L",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "二极管 / 分立半导体",
+          "prefixes": "D/Q",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "连接器",
+          "prefixes": "P/J/CN",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        },
+        {
+          "name": "晶振 / 其他",
+          "prefixes": "Y/Z/F",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "checks_cn": "缺件/偏移/角度/方向"
+        }
+      ],
+      "scope_limited_items": 314,
+      "polarity_policy": "fail",
+      "polarity_auto_reject": 0,
+      "polarity_review_weak_evidence": 1,
+      "polarity_polar_items": 140,
+      "polarity_override_scope": false
+    },
+    "targets": [
+      "U2",
+      "U26",
+      "U46",
+      "U52"
+    ],
+    "items": {
+      "U2": {
+        "verdict": "FAIL",
+        "defect_type": "漏件",
+        "reason": "名义位置本体占比 0.00（基准证据 0.328/weak 通道）、邻域 NCC 0.23；三种在位证据（0° 邻域 / 方向不变 / 中心结构）均不成立",
+        "dist_mm": 0.0,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 1.0,
+        "gray_confidence": 0.0,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": false,
+        "pad_shift_ncc": 0.0,
+        "pad_shift_pads": "0/100",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U26": {
+        "verdict": "FAIL",
+        "defect_type": "漏件",
+        "reason": "名义位置本体占比 0.00（基准证据 0.381/weak 通道）、邻域 NCC 0.15；三种在位证据（0° 邻域 / 方向不变 / 中心结构）均不成立",
+        "dist_mm": 0.0,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 1.0,
+        "gray_confidence": 0.0,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": false,
+        "pad_shift_ncc": 0.0,
+        "pad_shift_pads": "0/32",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U46": {
+        "verdict": "FAIL",
+        "defect_type": "漏件",
+        "reason": "名义位置本体占比 0.00（基准证据 0.075/strong 通道）、邻域 NCC 0.42；三种在位证据（0° 邻域 / 方向不变 / 中心结构）均不成立",
+        "dist_mm": 0.0,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 1.0,
+        "gray_confidence": 0.0,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": false,
+        "pad_shift_ncc": 0.3691,
+        "pad_shift_pads": "5/6",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      },
+      "U52": {
+        "verdict": "FAIL",
+        "defect_type": "漏件",
+        "reason": "名义位置本体占比 0.00（基准证据 0.040/strong 通道）、邻域 NCC 0.77；三种在位证据（0° 邻域 / 方向不变 / 中心结构）均不成立",
+        "dist_mm": 0.0,
+        "pad_relative_dist_mm": 0.0,
+        "confidence": 1.0,
+        "gray_confidence": 0.0,
+        "confidence_source": "gray",
+        "pad_conf_override": false,
+        "center_evidence_ok": false,
+        "pad_shift_ncc": 0.3893,
+        "pad_shift_pads": "3/4",
+        "checks": [
+          "missing",
+          "offset",
+          "rotation",
+          "orientation"
+        ],
+        "category": "IC / 集成电路",
+        "polarity": "有极性/方向性"
+      }
+    },
+    "files": {
+      "json": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\缺件安全_OTM500_V051_inspection_result.json",
+      "csv": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\缺件安全_OTM500_V051_检验结果.csv",
+      "xlsx": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\缺件安全_OTM500_V051_检验报告.xlsx",
+      "pdf": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\缺件安全_OTM500_V051_检验报告.pdf",
+      "annotated": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\缺件安全_OTM500_V051_缺陷标注图.png",
+      "synthetic_board_png": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\合成缺件板_0016.png",
+      "synthetic_board_npy": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\V051_产线放行回放\\缺件安全\\合成缺件板_0016.npy"
+    }
+  },
+  "p1_replay": {
+    "on": {
+      "summary": {
+        "measurement_uncertainty_mm": 0.2109,
+        "effective_tol_floor_mm": 0.2109,
+        "offset_outlier_floor_mm": 0.3717,
+        "offset_scatter_p99_mm": 0.3379,
+        "weak_baseline_count": 13,
+        "cad_truth_guard_hits": 1,
+        "pad_reference_enabled": true,
+        "pad_reference_measured": 363,
+        "pad_reference_authoritative": 48,
+        "pad_reference_unavailable": 77,
+        "pad_reference_resolved_offsets": 2,
+        "pad_reference_guard_resolved": 0,
+        "confidence_gate_overridden": 5,
+        "confidence_gate_enabled": true,
+        "protection_band_gate_enabled": true,
+        "protection_band_resolved": 8,
+        "pad_relative_mm_max": 0.1434,
+        "total": 440,
+        "PASS": 419,
+        "FAIL": 0,
+        "REVIEW": 21,
+        "SKIP": 0,
+        "fail_rate": 0.0,
+        "offset_mm_max": 0.9318,
+        "calibration_verified": true,
+        "alignment": "skipped",
+        "alignment_score": 1.0,
+        "consistency": {
+          "status": "OK",
+          "level1_px_per_mm": [
+            17.069,
+            17.0632
+          ],
+          "level2_px_per_mm": [
+            17.069,
+            17.0632
+          ],
+          "diff_percent": [
+            0.0,
+            0.0
+          ],
+          "warn_percent": 5.0,
+          "advice": "两级一致"
+        },
+        "defects": [],
+        "reviews": [
+          "C239",
+          "D19",
+          "P7",
+          "R44",
+          "R48",
+          "R52",
+          "R54",
+          "R58",
+          "R60",
+          "R61",
+          "R62",
+          "R72",
+          "R88",
+          "R90",
+          "R99",
+          "R132",
+          "R139",
+          "R148",
+          "R150",
+          "R161",
+          "R183"
+        ],
+        "inspection_scope": "全部类别四项全检",
+        "scope_groups": [
+          {
+            "name": "IC / 集成电路",
+            "prefixes": "U",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电阻",
+            "prefixes": "R",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电容",
+            "prefixes": "C",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电感",
+            "prefixes": "L",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "二极管 / 分立半导体",
+            "prefixes": "D/Q",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "连接器",
+            "prefixes": "P/J/CN",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "晶振 / 其他",
+            "prefixes": "Y/Z/F",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          }
+        ],
+        "scope_limited_items": 0,
+        "polarity_policy": "fail",
+        "polarity_auto_reject": 0,
+        "polarity_review_weak_evidence": 1,
+        "polarity_polar_items": 140,
+        "polarity_override_scope": false
+      },
+      "reviews": [
+        "C239",
+        "D19",
+        "P7",
+        "R44",
+        "R48",
+        "R52",
+        "R54",
+        "R58",
+        "R60",
+        "R61",
+        "R62",
+        "R72",
+        "R88",
+        "R90",
+        "R99",
+        "R132",
+        "R139",
+        "R148",
+        "R150",
+        "R161",
+        "R183"
+      ],
+      "key_items": {
+        "U2": {
+          "verdict": "PASS",
+          "defect_type": "",
+          "reason": "偏移 0.025mm，本体相对焊盘偏移：本体表观 0.026mm，焊盘同移 (+0.9,-0.2)px，焊盘 NCC 0.78/100脚 ≤ 0.211mm（规格 0.100mm / 能力阈值 U=0.211mm）；NCC 0.37；本体占比 0.44",
+          "dist_mm": 0.0264,
+          "pad_relative_dist_mm": 0.0253,
+          "confidence": 0.777,
+          "gray_confidence": 0.374,
+          "confidence_source": "pad_gradient",
+          "pad_conf_override": true,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.7775,
+          "pad_shift_pads": "100/100",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U26": {
+          "verdict": "PASS",
+          "defect_type": "",
+          "reason": "偏移 0.011mm，本体相对焊盘偏移：本体表观 0.034mm，焊盘同移 (+0.4,+0.1)px，焊盘 NCC 0.88/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.43；本体占比 0.61",
+          "dist_mm": 0.0339,
+          "pad_relative_dist_mm": 0.0115,
+          "confidence": 0.88,
+          "gray_confidence": 0.425,
+          "confidence_source": "pad_gradient",
+          "pad_conf_override": true,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.8801,
+          "pad_shift_pads": "32/32",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U27": {
+          "verdict": "PASS",
+          "defect_type": "",
+          "reason": "偏移 0.020mm，本体相对焊盘偏移：本体表观 0.020mm，焊盘同移 (+0.2,-0.0)px，焊盘 NCC 0.88/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.40；本体占比 0.55",
+          "dist_mm": 0.0201,
+          "pad_relative_dist_mm": 0.0197,
+          "confidence": 0.881,
+          "gray_confidence": 0.402,
+          "confidence_source": "pad_gradient",
+          "pad_conf_override": true,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.8813,
+          "pad_shift_pads": "32/32",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U28": {
+          "verdict": "PASS",
+          "defect_type": "",
+          "reason": "偏移 0.039mm，本体相对焊盘偏移：本体表观 0.064mm，焊盘同移 (+0.5,-0.3)px，焊盘 NCC 0.85/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.38；本体占比 0.51",
+          "dist_mm": 0.0641,
+          "pad_relative_dist_mm": 0.0392,
+          "confidence": 0.846,
+          "gray_confidence": 0.383,
+          "confidence_source": "pad_gradient",
+          "pad_conf_override": true,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.8456,
+          "pad_shift_pads": "32/32",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U29": {
+          "verdict": "PASS",
+          "defect_type": "",
+          "reason": "偏移 0.042mm，本体相对焊盘偏移：本体表观 0.021mm，焊盘同移 (+0.7,-0.7)px，焊盘 NCC 0.85/32脚 ≤ 0.211mm（规格 0.150mm / 能力阈值 U=0.211mm）；NCC 0.35；本体占比 0.59",
+          "dist_mm": 0.021,
+          "pad_relative_dist_mm": 0.0415,
+          "confidence": 0.849,
+          "gray_confidence": 0.354,
+          "confidence_source": "pad_gradient",
+          "pad_conf_override": true,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.8487,
+          "pad_shift_pads": "32/32",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "D19": {
+          "verdict": "REVIEW",
+          "defect_type": "疑似极性反向（证据不足）",
+          "reason": "元件在位但方向不一致：上下镜像 变体 NCC 0.67 明显优于 0° 的 0.53（+0.14）；在位证据 orientation_invariant_ncc，不判漏件、不给位置偏移数值；方向证据未同时满足自动判退护栏，为避免误判退转人工复核",
+          "dist_mm": 0.3093,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.531,
+          "gray_confidence": 0.531,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "1/2",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "二极管 / 分立半导体",
+          "polarity": "有极性/方向性"
+        },
+        "P7": {
+          "verdict": "REVIEW",
+          "defect_type": "标定/ROI异常",
+          "reason": "偏移 0.932mm > 0.253mm（规格 0.200mm / 能力阈值 U=0.211mm）；检测中心与 CAD 真值偏差 15.9px（> 12.0px），优先判为标定/ROI异常；冻结 CAD ROI，不据此判元件缺陷，转人工复核",
+          "dist_mm": 0.9318,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.733,
+          "gray_confidence": 0.733,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "连接器",
+          "polarity": "有极性/方向性"
+        }
+      }
+    },
+    "off": {
+      "summary": {
+        "measurement_uncertainty_mm": 0.2109,
+        "effective_tol_floor_mm": 0.2109,
+        "offset_outlier_floor_mm": 0.3717,
+        "offset_scatter_p99_mm": 0.3379,
+        "weak_baseline_count": 13,
+        "cad_truth_guard_hits": 1,
+        "pad_reference_enabled": false,
+        "pad_reference_measured": 0,
+        "pad_reference_authoritative": 0,
+        "pad_reference_unavailable": 0,
+        "pad_reference_resolved_offsets": 0,
+        "pad_reference_guard_resolved": 0,
+        "confidence_gate_overridden": 0,
+        "confidence_gate_enabled": true,
+        "protection_band_gate_enabled": true,
+        "protection_band_resolved": 9,
+        "pad_relative_mm_max": 0.0,
+        "total": 440,
+        "PASS": 413,
+        "FAIL": 1,
+        "REVIEW": 26,
+        "SKIP": 0,
+        "fail_rate": 0.0023,
+        "offset_mm_max": 0.9318,
+        "calibration_verified": true,
+        "alignment": "skipped",
+        "alignment_score": 1.0,
+        "consistency": {
+          "status": "OK",
+          "level1_px_per_mm": [
+            17.069,
+            17.0632
+          ],
+          "level2_px_per_mm": [
+            17.069,
+            17.0632
+          ],
+          "diff_percent": [
+            0.0,
+            0.0
+          ],
+          "warn_percent": 5.0,
+          "advice": "两级一致"
+        },
+        "defects": [
+          "U46"
+        ],
+        "reviews": [
+          "C239",
+          "D19",
+          "P7",
+          "R44",
+          "R48",
+          "R52",
+          "R54",
+          "R58",
+          "R60",
+          "R61",
+          "R62",
+          "R72",
+          "R88",
+          "R90",
+          "R99",
+          "R132",
+          "R139",
+          "R148",
+          "R150",
+          "R161",
+          "R183",
+          "U2",
+          "U26",
+          "U27",
+          "U28",
+          "U29"
+        ],
+        "inspection_scope": "全部类别四项全检",
+        "scope_groups": [
+          {
+            "name": "IC / 集成电路",
+            "prefixes": "U",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电阻",
+            "prefixes": "R",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电容",
+            "prefixes": "C",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "电感",
+            "prefixes": "L",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "二极管 / 分立半导体",
+            "prefixes": "D/Q",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "连接器",
+            "prefixes": "P/J/CN",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          },
+          {
+            "name": "晶振 / 其他",
+            "prefixes": "Y/Z/F",
+            "checks": [
+              "missing",
+              "offset",
+              "rotation",
+              "orientation"
+            ],
+            "checks_cn": "缺件/偏移/角度/方向"
+          }
+        ],
+        "scope_limited_items": 0,
+        "polarity_policy": "fail",
+        "polarity_auto_reject": 0,
+        "polarity_review_weak_evidence": 1,
+        "polarity_polar_items": 140,
+        "polarity_override_scope": false
+      },
+      "reviews": [
+        "C239",
+        "D19",
+        "P7",
+        "R44",
+        "R48",
+        "R52",
+        "R54",
+        "R58",
+        "R60",
+        "R61",
+        "R62",
+        "R72",
+        "R88",
+        "R90",
+        "R99",
+        "R132",
+        "R139",
+        "R148",
+        "R150",
+        "R161",
+        "R183",
+        "U2",
+        "U26",
+        "U27",
+        "U28",
+        "U29"
+      ],
+      "key_items": {
+        "U2": {
+          "verdict": "REVIEW",
+          "defect_type": "",
+          "reason": "整体匹配置信度不足，转人工复核",
+          "dist_mm": 0.0264,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.374,
+          "gray_confidence": 0.374,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U26": {
+          "verdict": "REVIEW",
+          "defect_type": "",
+          "reason": "整体匹配置信度不足，转人工复核",
+          "dist_mm": 0.0339,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.425,
+          "gray_confidence": 0.425,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U27": {
+          "verdict": "REVIEW",
+          "defect_type": "",
+          "reason": "整体匹配置信度不足，转人工复核",
+          "dist_mm": 0.0201,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.402,
+          "gray_confidence": 0.402,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U28": {
+          "verdict": "REVIEW",
+          "defect_type": "",
+          "reason": "整体匹配置信度不足，转人工复核",
+          "dist_mm": 0.0641,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.383,
+          "gray_confidence": 0.383,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "U29": {
+          "verdict": "REVIEW",
+          "defect_type": "",
+          "reason": "整体匹配置信度不足，转人工复核",
+          "dist_mm": 0.021,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.354,
+          "gray_confidence": 0.354,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "IC / 集成电路",
+          "polarity": "有极性/方向性"
+        },
+        "D19": {
+          "verdict": "REVIEW",
+          "defect_type": "疑似极性反向（证据不足）",
+          "reason": "元件在位但方向不一致：上下镜像 变体 NCC 0.67 明显优于 0° 的 0.53（+0.14）；在位证据 orientation_invariant_ncc，不判漏件、不给位置偏移数值；方向证据未同时满足自动判退护栏，为避免误判退转人工复核",
+          "dist_mm": 0.3093,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.531,
+          "gray_confidence": 0.531,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "二极管 / 分立半导体",
+          "polarity": "有极性/方向性"
+        },
+        "P7": {
+          "verdict": "REVIEW",
+          "defect_type": "标定/ROI异常",
+          "reason": "偏移 0.932mm > 0.253mm（规格 0.200mm / 能力阈值 U=0.211mm）；检测中心与 CAD 真值偏差 15.9px（> 12.0px），优先判为标定/ROI异常；冻结 CAD ROI，不据此判元件缺陷，转人工复核",
+          "dist_mm": 0.9318,
+          "pad_relative_dist_mm": 0.0,
+          "confidence": 0.733,
+          "gray_confidence": 0.733,
+          "confidence_source": "gray",
+          "pad_conf_override": false,
+          "center_evidence_ok": true,
+          "pad_shift_ncc": 0.0,
+          "pad_shift_pads": "0/0",
+          "checks": [
+            "missing",
+            "offset",
+            "rotation",
+            "orientation"
+          ],
+          "category": "连接器",
+          "polarity": "有极性/方向性"
+        }
+      }
+    },
+    "files": {
+      "p1_on_json": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\pad_replay_p1_on.json",
+      "p1_off_json": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\pad_replay_p1_off.json",
+      "key_items": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\pad_reference_key_items.json",
+      "evidence_U46": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\P1_焊盘位移证据_U46.png",
+      "evidence_U26": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\P1_焊盘位移证据_U26.png",
+      "evidence_U52": "D:\\WorkBuddySpace\\AI\\PCBA_Visual_Inspector\\reports\\Altium输出目录评估_20261110\\P1回放\\P1_焊盘位移证据_U52.png"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "software": "PCBA Visual Inspector",
+  "short_name": "PVI",
+  "version": "0.1.0",
+  "stage": "POC 0.1 + 0.2 + 0.3",
+  "architecture": "metrology-calibrated CAD/pixel affine + OpenCV + BOM rule engine",
+  "offline": true,
+  "paths": {
+    "projects_dir": "projects",
+    "reports_dir": "reports",
+    "database_file": "database/pvi.db",
+    "config_dir": "config"
+  },
+  "image": {
+    "nominal_size_px": [3680, 2280],
+    "default_light": "surface",
+    "channels": {
+      "backlight": "几何检测主图：板框、定位孔、通孔、元件外轮廓",
+      "surface": "外观检测通道：元件本体、丝印、极性、表面状态"
+    },
+    "sample_image_note": "出厂样例 3680x2280 BMP 实测可见绿阻焊、白色丝印与银色焊盘，按表面光通道处理；设备可切换背光，切换后需重新标定并另存通道参数。",
+    "note": "背光图不得用于判定焊点虚焊/连锡/BGA 底部焊点；该类缺陷需要表面光或 X-Ray。二维顶视图同样无法判定 BGA 底部与隐藏焊点。"
+  },
+  "calibration": {
+    "model": "affine",
+    "min_fiducials": 3,
+    "recommended_fiducials": 4,
+    "max_residual_px_warn": 3.0,
+    "max_residual_px_reject": 12.0,
+    "level1_consistency_warn_percent": 5.0,
+    "units_used_in_pnp": "mil",
+    "mil_to_mm": 0.0254,
+    "bottom_mirror_x": true,
+    "bottom_note": "BottomLayer 必须使用独立标定；镜像方向需结合定位孔实测验证，不能只做 X 取负。"
+  },
+  "alignment": {
+    "method_priority": ["ecc_affine", "orb_homography", "none"],
+    "ecc_max_iterations": 200,
+    "ecc_termination_eps": 1e-6,
+    "orb_min_good_matches": 12,
+    "min_alignment_score": 0.35
+  },
+  "roi": {
+    "margin_ratio": 1.4,
+    "small_margin_ratio": 1.5,
+    "small_body_mm_max": 2.0,
+    "margin_note": "全局框倍率 1.4（本体 1.4 倍）。本体最大边长 ≤ small_body_mm_max(2.0mm) 的小器件（电阻/电容/小二极管等）改用更宽松的 small_margin_ratio(1.5)，以抵消同样的像素级标定偏差对 tiny 框的相对影响——同样的 8px 偏差，0402 半框仅约 5px 会整框错过，放大倍率后框更大、容错更好。大器件仍用全局倍率，避免框撑到相邻元件。",
+    "min_size_px": 12,
+    "max_size_px": 600,
+    "swap_wh_on_rotation": true,
+    "estimated_flag": "ESTIMATED",
+    "use_cad_truth": true,
+    "cad_truth_guard_px": 12.0,
+    "cad_truth_note": "P0：ROI 中心由 Pick&Place + PcbLib pad_center（仅经图像证实的封装）+ 四孔标定重建；检测中心偏离 CAD 真值超过 12px 时冻结 CAD 框并转 REVIEW，判为标定/ROI异常，不据此判元件缺陷。"
+  },
+  "pad_reference": {
+    "enabled": true,
+    "pad_layers_top": [1],
+    "pad_layers_bottom": [],
+    "min_signal_pads_for_authority": 4,
+    "min_matched_pads": 2,
+    "min_matched_ratio": 0.40,
+    "pad_search_px": 12,
+    "pad_win_min_px": 9,
+    "pad_win_max_px": 48,
+    "pad_win_margin_ratio": 0.35,
+    "pad_ncc_min": 0.30,
+    "pad_agreement_px": 3.0,
+    "pad_search_pitch_ratio": 0.45,
+    "pad_min_search_px": 3.0,
+    "min_consensus_ratio": 0.50,
+    "pad_boundary_clip_ratio": 0.30,
+    "pad_mask_body": true,
+    "pad_body_mask_margin_px": 12.0,
+    "pad_min_mask_fraction": 0.35,
+    "gradient_blur_ksize": 3,
+    "note": "P1 焊盘相对位移判据。焊盘真值来自 config/footprint_library.json 的 pcblib_truth.footprints[*].signal_pads（.PcbLib 全量解析经 signal_pads() 剔除散热过孔/中心裸露焊盘，403 脚/54 封装）。顶层只取 layer=1 贴片焊盘；layer=74 的 XH/DO-41/RJ45 等通孔件被本体遮挡，不取。位置偏移主判据 = 本体位移 − 焊盘位移，对整图配准残差免疫；U46 上下两排焊盘与本体同移 +10px 即判 PASS + 局部对位残差备注。取得判据权威需 ≥4 信号焊盘、≥40% 焊盘梯度 NCC≥0.30，且最大一致簇（半径 3px）覆盖 ≥50% 匹配脚；离群脚单独计数。搜索半径自动收紧到 min(12px, 0.45×最小脚距)，防止细间距阵列（QFN 0.5mm≈8.5px）锁到相邻脚产生 ±8~9px 假位移；若一致簇中 >30% 的脚顶在搜索边界，判为限幅不可靠并回退。焊盘模板默认把本体投影矩形（外扩 12px）掩码掉，避免本体字模/条纹侵入窗口后把「仅本体移动」误读成焊盘同移；掩码后剩余像素 <35% 的脚跳过。2~3 脚片式件仍测量留痕但不覆盖本体-NCC 判据。证据不足时静默回退 v0.4 判据并写备注。enabled=false 时行为与 P0 完全一致。"
+  }
+}

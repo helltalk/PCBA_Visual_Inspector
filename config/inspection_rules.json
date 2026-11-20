@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "title": "PCBA 来料检验规则（工程验证用初始假设值，非客户正式检验标准）",
+    "units": {
+      "position": "mm",
+      "angle": "deg"
+    },
+    "warning": "所有公差必须由焊盘尺寸、封装数据手册、贴装工艺与质量规范制定后替换；本文件仅为软件测试与演示基线，不可直接作为量产放行依据。",
+    "version": "rules-0.5.1"
+  },
+  "three_level": {
+    "pass_ratio": 0.8,
+    "fail_ratio": 1.2,
+    "min_confidence": 0.45,
+    "description": "测量不确定度 U = noise_floor_px / S(px/mm)（本配置 ≈2.5σ 重复性噪声）。d ≤ max(0.8×规格公差, U) → PASS；d > max(1.2×规格公差, 1.2×U) 且置信度足够 → FAIL；两者之间或置信度不足 → REVIEW。U 以内的位移与 0 不可区分，不制造人工复核。超 plausible_offset_mm 的位移只可能是模板匹配歧义，一律转人工复核。",
+    "fail_min_confidence": 0.65,
+    "noise_floor_px": 3.6,
+    "capability_guard": true,
+    "plausible_offset_mm": 1.0
+  },
+  "defaults": {
+    "pos_tol_mm": 0.15,
+    "ang_tol_deg": 3.0,
+    "symmetry_deg": 180,
+    "estimated": true
+  },
+  "families": [
+    {
+      "family": "CHIP_0402",
+      "patterns": [
+        "0402",
+        "1005"
+      ],
+      "pos_tol_mm": 0.1,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CHIP_0603",
+      "patterns": [
+        "0603",
+        "1608"
+      ],
+      "pos_tol_mm": 0.1,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CHIP_0805",
+      "patterns": [
+        "0805",
+        "2012"
+      ],
+      "pos_tol_mm": 0.12,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CHIP_1206",
+      "patterns": [
+        "1206",
+        "3216",
+        "C1206",
+        "R1206"
+      ],
+      "pos_tol_mm": 0.12,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CHIP_1210",
+      "patterns": [
+        "1210",
+        "3225"
+      ],
+      "pos_tol_mm": 0.12,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CHIP_1812",
+      "patterns": [
+        "1812",
+        "4532"
+      ],
+      "pos_tol_mm": 0.15,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "TANTALUM",
+      "patterns": [
+        "6032",
+        "3528",
+        "3224"
+      ],
+      "pos_tol_mm": 0.12,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "ELECTROLYTIC",
+      "patterns": [
+        "CAP_",
+        "CP_"
+      ],
+      "pos_tol_mm": 0.2,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "DIODE",
+      "patterns": [
+        "D0603",
+        "SMA",
+        "SMB",
+        "SOD-",
+        "DO-",
+        "SOT-23",
+        "DBZ",
+        "DBV"
+      ],
+      "pos_tol_mm": 0.1,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "SOT_POWER",
+      "patterns": [
+        "SOT223",
+        "TO252",
+        "D2PAK",
+        "TO-252"
+      ],
+      "pos_tol_mm": 0.15,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "SOIC",
+      "patterns": [
+        "SO8",
+        "SO-8",
+        "SO-16",
+        "SO16",
+        "SOP_",
+        "TSSOP",
+        "SSOP",
+        "TQFN"
+      ],
+      "pos_tol_mm": 0.15,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "QFP",
+      "patterns": [
+        "LQFP",
+        "QFP",
+        "QFN"
+      ],
+      "pos_tol_mm": 0.1,
+      "ang_tol_deg": 1.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "CRYSTAL",
+      "patterns": [
+        "49S",
+        "16M",
+        "3225_16M"
+      ],
+      "pos_tol_mm": 0.15,
+      "ang_tol_deg": 2.0,
+      "symmetry_deg": 180
+    },
+    {
+      "family": "CONNECTOR",
+      "patterns": [
+        "XH-",
+        "JS-",
+        "PHB",
+        "RJ45",
+        "11-4M1S",
+        "DRT",
+        "G2409S",
+        "MXA"
+      ],
+      "pos_tol_mm": 0.2,
+      "ang_tol_deg": 1.0,
+      "symmetry_deg": 0
+    },
+    {
+      "family": "INDUCTOR",
+      "patterns": [
+        "NRS",
+        "1515",
+        "4040",
+        "MF05"
+      ],
+      "pos_tol_mm": 0.15,
+      "ang_tol_deg": 3.0,
+      "symmetry_deg": 180
+    }
+  ],
+  "polarity": {
+    "note": "极性由 core/polarity.py 按「位号字母段精确匹配 → 封装/型号关键字 → 封装族 symmetry_deg」判定，三态：polar（有极性/方向性，可自动判退）、nonpolar（两端对称片式，180° 电气等效）、unknown（属性未确认，保守转人工复核，绝不自动判退）。封装库未命中的 IC/二极管也不再因 defaults.symmetry_deg=180 被误当成对称件。",
+    "polar_prefixes": ["U", "IC", "D", "Q", "LED", "CP", "EC", "P", "J", "CN", "RN", "K", "S", "SW", "BT", "BAT", "T"],
+    "nonpolar_prefixes": ["R", "C", "L", "FB", "FL", "F", "Z", "MOV"],
+    "keywords": ["CP_", "CAP_", "ELEC", "TANTAL", "POLAR", "+/-", "6032", "3528", "3224", "RB", "DIODE", "SOD", "SMA", "SMB", "SMC", "DO-", "SOT-", "TO-", "SOIC", "SO-8", "SO-16", "SOP", "TSSOP", "SSOP", "QFP", "QFN", "BGA", "RJ45", "USB", "HDMI", "PIN1", "LED_"],
+    "polar_families": [],
+    "polar_symmetry_deg": [0],
+    "overrides": {},
+    "override_note": "客户可按位号或前缀强制指定极性属性，例：{\"C160\": \"polar\", \"Y\": \"unknown\"}；可选值 polar / nonpolar / unknown 或中文标签。指定理由会写入报告备注留痕。"
+  },
+  "missing": {
+    "body_ratio_ng": 0.28,
+    "body_ratio_pass": 0.5,
+    "body_absent_ratio": 0.015,
+    "body_absent_fraction": 0.15,
+    "ncc_ng": 0.38,
+    "ncc_pass": 0.62,
+    "found_ncc_min": 0.6,
+    "found_dist_ratio": 0.35,
+    "search_margin_ratio": 1.0,
+    "note": "漏件判定必须先在 ROI 邻域搜索，避免元件偏移后被误判为漏件；反过来也必须避免把邻域里的相邻同类元件当成目标。只有「名义位置本体消失」且「邻域未以高 NCC 找回目标」才判漏件。body_absent_ratio 为固定下限，body_absent_fraction 把『本体消失』阈值按基准本体占比抬升，避免把确实存在的低对比元件/裸露焊盘误杀或漏检。search_margin_ratio 由 0.75 放大到 1.0，使位置/漏件检测窗口更大，足以覆盖标定偏差导致的中等偏移（约 20px），避免小器件因框太脆而整框错过元件。 found_ncc_min 由 0.75 调整为 0.60：待检图较标准图略模糊时，真实在位元件 NCC 常只有 0.65~0.75，过高阈值会把真实元件误判成漏件；距离约束仍保证只认名义位置附近的目标。 缺件检测新增弱证据通道：强轮廓占比 < body_min_valid 但基准中心异色覆盖率 ≥ weak_evidence_min_valid 时，改用 max(中心异色覆盖率,中心明暗偏离) 计算 presence_ratio，避免护栏把低对比元件的真实漏件也屏蔽掉。",
+    "body_min_valid": 0.02,
+    "weak_evidence_min_valid": 0.15,
+    "structure_weak_min": 0.30,
+    "structure_ratio_min": 0.50,
+    "structure_ncc_min": 0.40,
+    "note_extra": "在位证据（v0.3）：元件可能只是被贴成 180°（字模/端头明暗反过来），此时强通道 body_ratio 会塌到 0，但中心纹理、中心边缘密度与「旋转变体 NCC」都还在。只有当 0° 邻域 NCC、方向不变 NCC、结构性纹理证据三者全部不成立时才允许判漏件；任一成立即视为「元件在位」，缺陷另按方向/外观分类。"
+  },
+  "orientation": {
+    "enabled": true,
+    "angles": [0, 90, 180, 270],
+    "mirrors": true,
+    "ncc_in_place_min": 0.55,
+    "gain_min": 0.12,
+    "allow_shift_px": 8,
+    "template_core_ratio": 0.70,
+    "min_template_px": 8,
+    "symmetric_180_accept": false,
+    "polar_reverse_policy": "fail",
+    "polar_fail_min_ncc_best": 0.60,
+    "polar_fail_min_gain": 0.15,
+    "polar_fail_angles": ["180", "mirror_lr", "mirror_ud", "90", "270"],
+    "polar_override_scope": false,
+    "note": "把 Golden 中心模板做 0/90/180/270 + 镜像变体，在名义位置 ±allow_shift_px 内各做一次 NCC。任一变体 ≥ncc_in_place_min 即认定元件在位；最佳变体非 0° 且比 0° 高 ≥gain_min 视为疑似焊反。v0.4：polarity.polar 类（IC/二极管/LED/电解电容/连接器等有极性或有 Pin1 方向）方向异常按 polar_reverse_policy=fail 自动判退（FAIL），但必须同时满足证据护栏：最佳变体 NCC≥polar_fail_min_ncc_best(0.60)、增益≥polar_fail_min_gain(0.15)、0°NCC<ncc_in_place_min、最佳变体在 polar_fail_angles 内；证据不足或极性属性 unknown 一律转 REVIEW，不自动判退。对称片式 180° 仍由 symmetric_180_accept 决定（默认 false = 人工复核），不因本策略改变。polar_override_scope=false 表示尊重档案级检验项目口径：该类别未启用方向检验时不判退，仅在备注里提示；设为 true 则极性件自动判退不受档案限项影响。实测 R99 0°NCC 0.475→180°NCC 0.670、D19 0.324→0.775。"
+  },
+  "offset": {
+    "template_core_ratio": 0.7,
+    "min_template_px": 8,
+    "ncc_min_valid": 0.35,
+    "note": "用 Golden 中心块模板在待检图「名义位置附近 max_search_px 窗口」内做 matchTemplate，得到 dx/dy(px) 再按 Sx/Sy 换算 mm；不在整个放大邻域里搜，避免重复外观元件错锁到相邻同类件上（曾产生 8~11mm 假偏移）。",
+    "max_search_px": 14,
+    "statistical_outlier_gate": true,
+    "stat_percentile": 0.99,
+    "stat_margin": 1.10,
+    "stat_min_samples": 30,
+    "stat_ncc_min": 0.70,
+    "ncc_fail_min": 0.60,
+    "note_extra": "跨板重复性离群闸门（v0.3）：标准图与待检图是两块不同实物板时，正常贴装散布 + ECC 配准局部残差会造成 0.25~0.37mm 的表观位移，肉眼不可见，却正好落在旧的 1.2×U=0.253mm 自动判 FAIL 区间。每次检验用本板全部高置信样本（NCC≥stat_ncc_min）的位移分布 p99×stat_margin 作为离群阈值；未超阈值的不判位置偏移，只留观察备注。实测 OTM500：336 个高置信样本 p99=0.351mm，离群阈值≈0.386mm，10 个假偏移中 9 个被消除，唯一 0.932mm 的 P7 仍保留。该阈值随成像/配准条件自适应，换设备或换光源会自动重算。",
+    "pad_relative": {
+      "cad_guard_override": true,
+      "note": "P1（rules-0.5.0）：由 system_config.json[pad_reference].enabled 开启。位置偏移的被测值从「本体相对 CAD 名义」改为「本体位移 − 自身 PCB 焊盘位移」，three_level 的 pass_ratio/fail_ratio、能力护栏 U 与统计离群闸门口径不变。焊盘与本体同移即判局部对位残差，不判位置偏移；cad_guard_override=true 时，P0 的 12px 标定/ROI 护栏若被焊盘证据证实为同移残差，不再降级为 REVIEW，但仍保留 CAD 真值偏差审计字段。焊盘证据不足或未达 4 脚权威门槛时静默回退本体-NCC 判据并在备注写明原因。",
+      "confidence_gate_override": {
+        "enabled": true,
+        "min_pad_ncc": 0.70,
+        "min_center_evidence": 0.08,
+        "min_presence": 0.20,
+        "max_presence": 3.0,
+        "note": "修复「灰度置信度总闸误杀」：跨板明暗/字模差异使整片灰度 NCC 天然只有 0.35~0.43，低于 three_level.min_confidence=0.45，即使 P1 已用多脚梯度证明在位与位置正常也被打回 REVIEW。当且仅当：①P1 取得判据权威（≥4 脚一致）；②焊盘梯度 NCC ≥ min_pad_ncc；③本体相对焊盘偏移 ≤ pass_thr；④本体中心物理实体证据成立（center_edge_ratio 或 center_deviation ≥ min_center_evidence，或灰度 present_in_place 成立）；⑤presence_ratio 落在 [min_presence, max_presence] 合理区间；⑥无方向反转/漏件/角度异常/CAD 护栏命中；⑦该类别在档案里启用了位置判定——才用焊盘梯度置信度替代灰度置信度满足总闸。灰度原值保留在 gray_confidence，confidence_source=pad_gradient，pad_conf_override=true。缺件安全性经合成实验验证：抹除本体后 P1 权威立即失效、本体中心三项证据全部精确为 0，故护栏④⑤可挡住缺件放行；仅保留裸焊盘的极端fake场景也不满足护栏④。设 enabled=false 即回到 v0.5.0 的灰度总闸行为。"
+      },
+      "protection_band_gate": {
+        "enabled": true,
+        "note": "修复「保护带倒挂」：保护带分支（pass_thr<d≤fail_thr）原先只设 REVIEW、不登记「位置偏移」缺陷，因此进不了后续按本板 p99×1.10 计算的跨板离群闸门；而超 fail_thr 的项先判 FAIL 再被闸门降级 PASS，造成偏移小的被拦、偏移大的反而放过。开启后保护带项同样登记「位置偏移」缺陷并进入同一闸门复判：未超本板离群下限的按跨板散布处理并留痕，超下限的仍持 REVIEW。护栏不变，仅统一复判入口。"
+      }
+    }
+  },
+  "rotation": {
+    "candidate_angles": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "coarse_deg_step": 5,
+    "fine_range_deg": 8,
+    "fine_step_deg": 1.0,
+    "note": "首版用四方向模板粗匹配定位窗口，再在 ±fine_range_deg 内以 fine_step_deg 步距旋转模板做 NCC 细搜索得到连续角偏差；对称元件的等效角度由 symmetry_deg 折叠。本体检索主轴角作为交叉验证。"
+  },
+  "capability_boundary": [
+    "二维顶视图无法判定 BGA 底部焊点、隐藏焊点、内部虚焊，需 X-Ray 或其他检测手段。",
+    "背光投影图只能得到元件外轮廓与通孔，不适合判定少锡/连锡/虚焊等焊点缺陷。",
+    "仅有单张标准图且无 OCR/表面光通道时，不能自动判定丝印型号文字正确，只能给图像一致性。",
+    "BottomLayer 无背面图片时，背面元件只登记不检验，不得计入正面缺件。",
+    "位置测量分辨力受像素比例限制：本配置 S≈16.69 px/mm，1 px≈0.060 mm，因此 0.05 mm 级位移无法由整板低倍率图可靠分辨，需要局部高倍率成像。",
+    "首版规则中的公差是工程验证假设值，未经过实物改制板与重复性实验标定，不能作为正式放行标准。",
+    "标准图与待检图若来自两块不同实物板，跨板贴装散布与配准局部残差会产生 0.2~0.4mm 的表观位移；整板低倍率图无法把它与真实贴片偏移区分开，只能按统计离群判定，需同板复拍或局部高倍率成像确认。",
+    "对称片式元件 180° 反向电气等效，是否判缺陷属于客户质量口径，默认转人工复核，不自动放行也不自动判 NG；有极性/方向性件（二极管/电解电容/IC/连接器）检测到与标准图方向不一致且证据充分时按 orientation.polar_reverse_policy=fail 自动判退。本软件判定的是「与标准图的方向一致性」，无法读出 Pin1 丝印或字符极性标记；绝对极性是否正确仍需表面光丝印图或 CAD 极性数据确认，自动判退结论应保留切片供复核。"
+  ],
+  "baseline_guard": {
+    "min_std": 12.0,
+    "center_deviation_min": 0.12,
+    "center_color_min": 0.25,
+    "center_fraction": 0.7,
+    "deviation_mad_factor": 1.2,
+    "deviation_min_gray": 8.0,
+    "color_distance_min": 35.0,
+    "note": "基准有效性护栏的弱证据通道：中心纹理+异色覆盖，或中心边缘密度（大面积深色IC）两条独立通道任一成立即认为 ROI 有元件，避免表面光小片式元件与 QFN 被误判「基准图没元件」。",
+    "center_edge_min": 0.08
+  }
+}

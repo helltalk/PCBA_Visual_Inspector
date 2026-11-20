@@ -1,0 +1,15 @@
+# PCBA Visual Inspector — 离线 Windows 桌面软件依赖
+# Python 3.11 / 3.12 / 3.13
+PySide6>=6.6
+opencv-python>=4.8
+numpy>=1.24
+openpyxl>=3.1
+xlrd>=2.0
+Pillow>=10.0
+reportlab>=4.0
+PyInstaller>=6.0
+
+# 可选（当前环境未安装，软件不依赖）
+# scipy>=1.11
+# pandas>=2.0
+# rapidocr_onnxruntime   # 表面光丝印 OCR，需随包带离线权重

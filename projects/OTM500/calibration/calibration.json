@@ -1,0 +1,220 @@
+{
+  "format": "PVI_CALIBRATION",
+  "version": "0.1.0",
+  "model": "OTM500",
+  "cad_units": "mil",
+  "sources": {
+    "bom": "projects/OTM500/bom/1.xlsx",
+    "pnp": "projects/OTM500/coordinates/Pick Place for Data acquisition.csv",
+    "reference": "projects/OTM500/reference/top_backlight.bmp"
+  },
+  "notes": "四安装孔 XY 标定：像素孔来自 top_backlight.bmp 四角检测，CAD 孔来自 Data acquisition.TXT (Excellon T14)。",
+  "updated_at": "2026-11-09 12:06:09",
+  "top": {
+    "side": "top",
+    "level1": {
+      "method": "direct",
+      "px_per_mm_x": 17.06902,
+      "px_per_mm_y": 17.06322,
+      "image_width_px": 3680,
+      "image_height_px": 2280,
+      "board_width_mm": 0.0,
+      "board_height_mm": 0.0,
+      "measured_segments": [],
+      "note": "由四安装孔标定反算的 px/mm（原为历史粗估 16.6929）"
+    },
+    "fiducials": [
+      {
+        "name": "H937",
+        "x_mm": 6,
+        "y_mm": 6,
+        "u": 343.3,
+        "v": 2206.5,
+        "note": ""
+      },
+      {
+        "name": "H938",
+        "x_mm": 189,
+        "y_mm": 6,
+        "u": 3464.3,
+        "v": 2074.7,
+        "note": ""
+      },
+      {
+        "name": "H939",
+        "x_mm": 189,
+        "y_mm": 124,
+        "u": 3378.8,
+        "v": 63.1,
+        "note": ""
+      },
+      {
+        "name": "H940",
+        "x_mm": 6,
+        "y_mm": 124,
+        "u": 258.1,
+        "v": 194.8,
+        "note": ""
+      }
+    ],
+    "mode": "affine",
+    "transform": {
+      "model": "affine",
+      "params": [
+        17.053825136612044,
+        -0.7233050847457498,
+        -0.7199453551911006,
+        -17.04788135593219,
+        245.39187968880103,
+        2313.0819602667516
+      ],
+      "geometry": {
+        "a_b_c_d_tx_ty": [
+          17.05382514,
+          -0.72330508,
+          -0.71994536,
+          -17.04788136,
+          245.39187969,
+          2313.08196027
+        ],
+        "scale_px_per_mm_x": 17.06902,
+        "scale_px_per_mm_y": 17.06322,
+        "rotation_deg": -2.4174,
+        "determinant": -291.252328,
+        "mirrored": true,
+        "mm_per_pixel_x": 0.058586,
+        "mm_per_pixel_y": 0.058606
+      }
+    },
+    "evaluation": {
+      "rms_px": 0.079,
+      "max_px": 0.079,
+      "points": 4,
+      "per_point": [
+        {
+          "name": "H937",
+          "fit_u": 343.37,
+          "fit_v": 2206.48,
+          "measured_u": 343.3,
+          "measured_v": 2206.5,
+          "residual_px": 0.079
+        },
+        {
+          "name": "H938",
+          "fit_u": 3464.23,
+          "fit_v": 2074.73,
+          "measured_u": 3464.3,
+          "measured_v": 2074.7,
+          "residual_px": 0.079
+        },
+        {
+          "name": "H939",
+          "fit_u": 3378.88,
+          "fit_v": 63.08,
+          "measured_u": 3378.8,
+          "measured_v": 63.1,
+          "residual_px": 0.079
+        },
+        {
+          "name": "H940",
+          "fit_u": 258.03,
+          "fit_v": 194.83,
+          "measured_u": 258.1,
+          "measured_v": 194.8,
+          "residual_px": 0.079
+        }
+      ],
+      "warn_px": 3.0,
+      "reject_px": 12.0,
+      "status": "OK",
+      "geometry": {
+        "a_b_c_d_tx_ty": [
+          17.05382514,
+          -0.72330508,
+          -0.71994536,
+          -17.04788136,
+          245.39187969,
+          2313.08196027
+        ],
+        "scale_px_per_mm_x": 17.06902,
+        "scale_px_per_mm_y": 17.06322,
+        "rotation_deg": -2.4174,
+        "determinant": -291.252328,
+        "mirrored": true,
+        "mm_per_pixel_x": 0.058586,
+        "mm_per_pixel_y": 0.058606
+      },
+      "loocv": {
+        "per_point": [
+          {
+            "name": "H937",
+            "loo_predicted_u": 343.6,
+            "loo_predicted_v": 2206.4,
+            "measured_u": 343.3,
+            "measured_v": 2206.5,
+            "loo_residual_px": 0.316
+          },
+          {
+            "name": "H938",
+            "loo_predicted_u": 3464.0,
+            "loo_predicted_v": 2074.8,
+            "measured_u": 3464.3,
+            "measured_v": 2074.7,
+            "loo_residual_px": 0.316
+          },
+          {
+            "name": "H939",
+            "loo_predicted_u": 3379.1,
+            "loo_predicted_v": 63.0,
+            "measured_u": 3378.8,
+            "measured_v": 63.1,
+            "loo_residual_px": 0.316
+          },
+          {
+            "name": "H940",
+            "loo_predicted_u": 257.8,
+            "loo_predicted_v": 194.9,
+            "measured_u": 258.1,
+            "measured_v": 194.8,
+            "loo_residual_px": 0.316
+          }
+        ],
+        "max_px": 0.316,
+        "mean_px": 0.316,
+        "n": 4
+      }
+    },
+    "verified": true,
+    "verified_note": "由四安装孔（NC钻孔 T14 Φ3.5mm）自动标定：含旋转 -2.4174° 的仿射，RMS 0.079px",
+    "mirror_x_estimate": false,
+    "created_at": "2026-11-09 12:06:09",
+    "reference_image": "top_backlight.bmp",
+    "reference_sha256": "e402c97ce49f708f1f5fa4520f6a1c9e7d973642cda8eda621164ebae4ad3549",
+    "version": "cal-0.1.0-reference"
+  },
+  "bottom": {
+    "side": "bottom",
+    "level1": {
+      "method": "board_size",
+      "px_per_mm_x": 0.0,
+      "px_per_mm_y": 0.0,
+      "image_width_px": 0,
+      "image_height_px": 0,
+      "board_width_mm": 0.0,
+      "board_height_mm": 0.0,
+      "measured_segments": [],
+      "note": ""
+    },
+    "fiducials": [],
+    "mode": "affine",
+    "transform": {},
+    "evaluation": {},
+    "verified": false,
+    "verified_note": "",
+    "mirror_x_estimate": false,
+    "created_at": "",
+    "reference_image": "",
+    "reference_sha256": "",
+    "version": "cal-0.1.0"
+  }
+}
